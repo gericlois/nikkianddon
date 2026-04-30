@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikki & Don | June 20, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Tenor+Sans&family=Montserrat:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --taupe: #F2A8BE;
+    --taupe-dark: #E07A9A;
+    --taupe-darker: #B8487A;
+    --blush: #FAB8C8;
+    --blush-light: #FDD8E0;
+    --sand: #FBE0E8;
+    --sand-light: #FDEDF1;
+    --cream: #FFF5F8;
+    --white: #FFFBFC;
+    --ink: #7A3458;
+    --ink-soft: #9E5878;
+    --text-light: #C590A5;
+    --line: #F2C4D2;
+    --mint: #F5B0C4;
+    --mint-light: #FAD0DD;
+    --lavender: #F5A8C8;
+    --peach: #FDC8D8;
+    --butter: #FDF0DC;
+    --coral: #F586A8;
+    --rust: #C05078;
+    --dusty-rose: #E8B8C8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.7;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  /* ===== LOADING INTRO ===== */
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: url('bg/watercolor-floral-border-with-pastel-background.jpg') center/cover no-repeat, var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.2s ease, visibility 1.2s;
+  }
+
+  .intro-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 249, 252, 0.4);
+    pointer-events: none;
+  }
+
+  .intro-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .intro-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .intro-inner {
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .intro-monogram {
+    font-family: 'Italiana', serif;
+    font-size: clamp(80px, 14vw, 180px);
+    color: var(--rust);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    margin-bottom: 30px;
+    animation: breatheIn 2s ease infinite;
+  }
+
+  @keyframes breatheIn {
+    0%, 100% { letter-spacing: 0.05em; opacity: 0.9; }
+    50% { letter-spacing: 0.1em; opacity: 1; }
+  }
+
+  .intro-inner .line {
+    width: 1px;
+    height: 60px;
+    background: var(--taupe);
+    margin: 20px auto;
+  }
+
+  .intro-inner p {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* ===== NAVIGATION ===== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    transition: all 0.5s ease;
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  .navbar.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .navbar.scrolled {
+    background: rgba(250, 246, 239, 0.97);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    box-shadow: 0 1px 30px rgba(0,0,0,0.04);
+  }
+
+  .nav-brand {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--taupe-dark);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--taupe-darker); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+  }
+
+  .hamburger span {
+    width: 26px;
+    height: 1px;
+    background: var(--ink);
+    transition: all 0.3s;
+  }
+
+  /* ===== HERO / COVER ===== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) saturate(0.9);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(44,38,32,0.2) 0%, rgba(44,38,32,0.4) 100%);
+  }
+
+  .hero-frame {
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(250, 246, 239, 0.3);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: var(--white);
+    padding: 40px 20px;
+  }
+
+  .hero-tag {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: rgba(255, 254, 251, 0.85);
+    margin-bottom: 40px;
+  }
+
+  .hero-names {
+    font-family: 'Italiana', serif;
+    font-size: clamp(60px, 12vw, 180px);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+  }
+
+  .hero-amp {
+    display: block;
+    font-family: 'Italiana', serif;
+    font-size: 0.35em;
+    color: var(--blush);
+    margin: 10px 0;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .hero-meta {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 254, 251, 0.9);
+  }
+
+  .hero-meta .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--blush);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: rgba(255, 254, 251, 0.85);
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-scroll .line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(255,254,251,0.8), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(1); transform-origin: top; }
+    50% { transform: scaleY(0.3); transform-origin: top; }
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { position: relative; }
+
+  .section-pad {
+    padding: 140px 40px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-number {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--taupe-dark);
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--taupe);
+    margin: 30px 0;
+  }
+
+  .section-divider.center {
+    margin: 30px auto;
+  }
+
+  .section-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ===== WELCOME / STORY ===== */
+  .welcome {
+    background: linear-gradient(135deg, var(--cream), var(--peach), var(--blush-light));
+    text-align: center;
+    padding: 140px 60px 100px;
+    position: relative;
+  }
+
+  .welcome::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 30px;
+    bottom: 30px;
+    border: 1px solid var(--taupe);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .welcome > *:not(.floral) { position: relative; z-index: 2; }
+
+  .welcome-date {
+    font-family: 'Italiana', serif;
+    font-size: 42px;
+    color: var(--taupe-darker);
+    margin: 10px 0 30px;
+    font-weight: 400;
+  }
+
+  .welcome-location {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  /* ===== FULL-BLEED IMAGE BREAK ===== */
+  .full-image {
+    width: 100%;
+    height: 85vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .full-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .full-image-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--white);
+    font-family: 'Italiana', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  /* ===== STORY ===== */
+  .story {
+    padding: 140px 40px;
+    background: var(--cream);
+  }
+
+  .story-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .story-header .section-divider { margin-left: auto; margin-right: auto; }
+
+  .story-chapter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .story-chapter:last-child { margin-bottom: 0; }
+
+  .story-chapter.reverse { direction: rtl; }
+  .story-chapter.reverse > * { direction: ltr; }
+
+  .story-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+
+  .story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.88);
+    transition: transform 0.8s ease;
+  }
+
+  .story-image:hover img { transform: scale(1.03); }
+
+  .story-image::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255,254,251,0.5);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .story-chapter-number {
+    font-family: 'Italiana', serif;
+    font-size: 80px;
+    color: var(--blush);
+    line-height: 1;
+    opacity: 0.5;
+    margin-bottom: 20px;
+  }
+
+  .story-chapter-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .story-chapter-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .story-chapter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .story-simple {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .story-simple .section-title {
+    margin-bottom: 50px;
+  }
+
+  .story-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto 50px;
+  }
+
+  .story-pair-img {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(184, 72, 122, 0.15);
+  }
+
+  .story-pair-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .story-pair-img:hover img { transform: scale(1.04); }
+
+  .story-pair-img::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 254, 251, 0.4);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .story-tagline {
+    margin-top: 30px;
+  }
+
+  .story-year-big {
+    font-family: 'Italiana', serif;
+    font-size: clamp(28px, 4vw, 38px);
+    color: var(--rust);
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .story-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* ===== QUOTE / SCRIPTURE ===== */
+  .quote-section {
+    padding: 160px 40px;
+    background: linear-gradient(135deg, var(--peach), var(--coral), var(--blush));
+    text-align: center;
+    position: relative;
+    color: white;
+  }
+
+  .quote-text {
+    font-family: 'Italiana', serif;
+    font-size: clamp(28px, 4.5vw, 52px);
+    line-height: 1.4;
+    color: white;
+    max-width: 900px;
+    margin: 0 auto 30px;
+    font-weight: 400;
+  }
+
+  .quote-text em {
+    font-family: 'Italiana', serif;
+    font-style: normal;
+    font-size: 1.2em;
+    color: var(--butter);
+  }
+
+  .quote-attr {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 30px;
+  }
+
+  /* ===== DETAILS ===== */
+  .details {
+    padding: 140px 40px;
+    background: var(--white);
+  }
+
+  .details-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .details-header .section-divider { margin-left: auto; margin-right: auto; }
+
+  .details-main {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .venue-name {
+    font-family: 'Italiana', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .venue-location {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 60px;
+  }
+
+  .details-events {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .events-sep {
+    background: var(--line);
+    height: 200px;
+    width: 1px;
+  }
+
+  .event-block {
+    text-align: center;
+  }
+
+  .event-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .event-time {
+    font-family: 'Italiana', serif;
+    font-size: clamp(42px, 5vw, 60px);
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .event-place {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-section {
+    padding: 100px 40px;
+    background: var(--cream);
+    text-align: center;
+    position: relative;
+  }
+
+  .countdown-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .countdown-item {
+    flex: 1;
+    min-width: 100px;
+    padding: 20px;
+    border-right: 1px solid var(--line);
+  }
+
+  .countdown-item:last-child { border-right: none; }
+
+  .countdown-number {
+    font-family: 'Italiana', serif;
+    font-size: clamp(44px, 6vw, 72px);
+    color: var(--ink);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .countdown-unit {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule {
+    padding: 140px 40px;
+    background: linear-gradient(180deg, var(--sand-light), var(--blush-light));
+  }
+
+  .schedule-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .schedule-header .section-divider { margin-left: auto; margin-right: auto; }
+
+  .schedule-list {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 50px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .schedule-row:last-child { border-bottom: none; }
+
+  .schedule-time {
+    font-family: 'Italiana', serif;
+    font-size: 26px;
+    color: var(--taupe-darker);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .schedule-info h4 {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .schedule-info p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* ===== GENTLE NOTE ===== */
+  .gentle-note {
+    padding: 100px 40px;
+    background: linear-gradient(135deg, var(--blush-light), var(--peach), var(--blush));
+    text-align: center;
+  }
+
+  .gentle-note-card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: rgba(255, 251, 252, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 60px 50px;
+    border-radius: 4px;
+    border: 1px solid rgba(192, 80, 120, 0.2);
+    box-shadow: 0 30px 80px rgba(184, 72, 122, 0.15);
+    position: relative;
+  }
+
+  .gentle-note-card::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(192, 80, 120, 0.2);
+    pointer-events: none;
+  }
+
+  .gentle-note-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 18px;
+  }
+
+  .gentle-note-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .gentle-note-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--rust);
+    margin: 0 auto 28px;
+  }
+
+  .gentle-note-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+
+  .gentle-note-emphasis {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    color: var(--taupe-darker);
+    letter-spacing: 0.06em;
+    font-weight: 400;
+  }
+
+  /* ===== ENTOURAGE ===== */
+  .entourage {
+    padding: 140px 40px;
+    background: var(--white);
+    text-align: center;
+  }
+
+  .entourage-header {
+    margin-bottom: 80px;
+  }
+
+  .entourage-header .section-divider { margin-left: auto; margin-right: auto; }
+
+  .entourage-group {
+    margin-bottom: 70px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .entourage-group-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .entourage-group-title {
+    font-family: 'Italiana', serif;
+    font-size: 30px;
+    color: var(--ink);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .entourage-group-sub {
+    font-family: 'Italiana', serif;
+    font-size: 20px;
+    color: var(--taupe-dark);
+    margin-bottom: 24px;
+  }
+
+  .entourage-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 2.2;
+  }
+
+  .entourage-names .amp {
+    color: var(--taupe);
+    font-style: italic;
+    margin: 0 8px;
+  }
+
+  .entourage-mini-divider {
+    width: 20px;
+    height: 1px;
+    background: var(--taupe);
+    margin: 50px auto;
+  }
+
+  .entourage-parents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 700px;
+    margin: 0 auto 70px;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery {
+    padding: 140px 40px;
+    background: var(--cream);
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .gallery-header .section-divider { margin-left: auto; margin-right: auto; }
+
+  /* Gallery Slideshow */
+  .gallery-slideshow {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .gallery-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 30px 80px rgba(92, 74, 90, 0.15);
+  }
+
+  .gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    cursor: pointer;
+  }
+
+  .gallery-slide.active { opacity: 1; }
+
+  .gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery-stage::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 253, 254, 0.4);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 253, 254, 0.9);
+    border: none;
+    color: var(--taupe-darker);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(92, 74, 90, 0.2);
+    transition: all 0.3s;
+    z-index: 4;
+  }
+
+  .gallery-nav:hover {
+    background: var(--taupe-darker);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .gallery-nav.prev { left: 20px; }
+  .gallery-nav.next { right: 20px; }
+
+  .gallery-counter {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+  }
+
+  .gallery-counter .current {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    color: var(--taupe-darker);
+    letter-spacing: 0;
+    margin-right: 6px;
+  }
+
+  .gallery-counter .total {
+    opacity: 0.6;
+    margin-left: 6px;
+  }
+
+  .gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gallery-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 0;
+  }
+
+  .gallery-dot.active {
+    background: var(--taupe-darker);
+    transform: scale(1.4);
+  }
+
+  .gallery-dot:hover { background: var(--taupe-dark); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(44, 38, 32, 0.95);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+  }
+
+  /* ===== HASHTAG ===== */
+  .hashtag-section {
+    padding: 100px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--coral), var(--blush), var(--peach));
+  }
+
+  .hashtag-section .countdown-label,
+  .hashtag-section .hashtag-desc {
+    color: rgba(107, 58, 40, 0.75);
+  }
+
+  .hashtag-section .hashtag { color: var(--rust); }
+
+  .hashtag {
+    font-family: 'Italiana', serif;
+    font-size: clamp(36px, 5vw, 54px);
+    color: var(--taupe-darker);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  .hashtag-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* ===== FAQ ===== */
+  .faq {
+    padding: 140px 40px;
+    background: var(--white);
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .faq-header .section-divider { margin-left: auto; margin-right: auto; }
+
+  .faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 28px 0;
+    font-family: 'Italiana', serif;
+    font-size: 20px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    letter-spacing: 0.02em;
+    font-weight: 400;
+  }
+
+  .faq-question .toggle {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 24px;
+    color: var(--taupe-dark);
+    transition: transform 0.4s;
+    font-weight: 300;
+  }
+
+  .faq-item.active .faq-question .toggle { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.5s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 320px;
+    padding-bottom: 28px;
+  }
+
+  .faq-answer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  /* ===== RSVP ===== */
+  .rsvp {
+    padding: 160px 40px;
+    background: linear-gradient(180deg, var(--sand-light), var(--blush-light), var(--peach));
+    position: relative;
+  }
+
+  .rsvp-container {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .rsvp .section-number,
+  .rsvp .section-title { text-align: center; }
+
+  .rsvp .section-divider { margin: 30px auto; }
+
+  .rsvp-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin-bottom: 14px;
+  }
+
+  .rsvp-deadline {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--taupe-darker);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  .form-group {
+    margin-bottom: 36px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--taupe-dark);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--taupe-darker);
+  }
+
+  .form-group textarea {
+    min-height: 70px;
+    resize: vertical;
+    padding: 14px 0;
+  }
+
+  .radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .radio-option input { display: none; }
+
+  .radio-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: all 0.3s;
+    margin-bottom: 0;
+  }
+
+  .radio-option input:checked + label {
+    border-color: var(--taupe-darker);
+    background: var(--taupe-darker);
+    color: var(--white);
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--coral), var(--rust));
+    color: var(--white);
+    border: none;
+    border-radius: 30px;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(184, 90, 63, 0.35);
+  }
+
+  .btn-submit:hover {
+    background: linear-gradient(135deg, var(--rust), var(--coral));
+    letter-spacing: 8px;
+    box-shadow: 0 12px 30px rgba(184, 90, 63, 0.45);
+  }
+
+  .rsvp-success {
+    display: none;
+    padding: 40px 0;
+  }
+
+  .rsvp-success.show { display: block; }
+
+  .rsvp-success .mark {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--taupe-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 26px;
+    font-size: 22px;
+    color: var(--taupe-dark);
+  }
+
+  .rsvp-success h3 {
+    font-family: 'Italiana', serif;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  .rsvp-success p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  /* ===== MESSAGES CTA ===== */
+  .messages-cta {
+    padding: 120px 40px;
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .messages-cta-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .messages-cta h3 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--ink);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .messages-cta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  .btn-link {
+    display: inline-block;
+    padding: 16px 44px;
+    background: transparent;
+    color: var(--taupe-darker);
+    border: 1px solid var(--taupe-dark);
+    border-radius: 30px;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s;
+  }
+
+  .btn-link:hover {
+    background: var(--taupe-dark);
+    color: var(--white);
+    letter-spacing: 7px;
+    border-color: var(--taupe-dark);
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 120px 40px 60px;
+    background: linear-gradient(180deg, var(--rust), var(--coral), var(--taupe-darker));
+    color: white;
+    text-align: center;
+    position: relative;
+  }
+
+  .footer-monogram, .footer-names, .footer-date { color: white !important; }
+  .footer-date { color: rgba(255, 255, 255, 0.7) !important; }
+  .footer-made { color: rgba(255, 255, 255, 0.5) !important; }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, var(--taupe-dark));
+  }
+
+  .footer-monogram {
+    font-family: 'Italiana', serif;
+    font-size: 72px;
+    letter-spacing: 0.1em;
+    margin: 30px 0 10px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .footer-names {
+    font-family: 'Italiana', serif;
+    font-size: 28px;
+    color: var(--taupe-darker);
+    margin-bottom: 20px;
+  }
+
+  .footer-date {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .footer-made {
+    margin-top: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  /* ===== MUSIC + BACK TO TOP ===== */
+  .music-controls {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .volume-slider-wrap {
+    width: 36px;
+    height: 0;
+    overflow: hidden;
+    background: rgba(250, 246, 239, 0.95);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: height 0.3s ease, padding 0.3s ease;
+    padding: 0;
+  }
+
+  .music-controls:hover .volume-slider-wrap {
+    height: 120px;
+    padding: 14px 0;
+  }
+
+  .volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 90px;
+    height: 2px;
+    background: var(--taupe);
+    outline: none;
+    transform: rotate(-90deg);
+    cursor: pointer;
+  }
+
+  .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--taupe-darker);
+    cursor: pointer;
+  }
+
+  .volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--taupe-darker);
+    border: none;
+    cursor: pointer;
+  }
+
+  .music-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--taupe-darker);
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+
+  .music-btn:hover { background: var(--sand); }
+
+  .music-btn.playing .music-icon { animation: spin 2s linear infinite; }
+
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+
+  section, footer, .intro-overlay { overflow: hidden; }
+
+  /* ===== FLORAL DECORATIONS (hidden) ===== */
+  .floral { display: none !important; }
+
+  .floral svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .floral-corner {
+    width: 340px;
+    height: 340px;
+  }
+
+  .floral-corner.top-left { top: -30px; left: -30px; }
+  .floral-corner.top-right { top: -30px; right: -30px; transform: scaleX(-1); }
+  .floral-corner.bottom-left { bottom: -30px; left: -30px; transform: scaleY(-1); }
+  .floral-corner.bottom-right { bottom: -30px; right: -30px; transform: scale(-1, -1); }
+
+  /* Rich floral colors - watercolor palette */
+  .floral .flower-outer { fill: var(--taupe); }
+  .floral .flower { fill: var(--blush); }
+  .floral .flower-inner { fill: var(--blush-light); }
+  .floral .flower-light { fill: var(--blush-light); }
+  .floral .leaf { fill: var(--mint); }
+  .floral .leaf-dark { fill: var(--mint); opacity: 0.7; }
+  .floral .center { fill: var(--taupe-darker); }
+  .floral .wash { fill: var(--blush-light); }
+  .floral .wash-alt { fill: var(--peach); }
+
+  .floral-divider {
+    width: 280px;
+    height: 60px;
+    margin: 25px auto;
+    opacity: 0.9;
+    position: static;
+  }
+
+  .floral-divider svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .floral-sprig {
+    width: 120px;
+    height: 180px;
+    opacity: 0.35;
+  }
+
+  .floral-sprig.left { left: 30px; top: 50%; transform: translateY(-50%); }
+  .floral-sprig.right { right: 30px; top: 50%; transform: translateY(-50%) scaleX(-1); }
+
+  .floral-top {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 60px;
+    opacity: 0.5;
+  }
+
+  /* Hero floral overlay — more vivid watercolor over photo */
+  .hero .floral {
+    opacity: 0.85;
+    z-index: 3;
+  }
+
+  .hero .floral .flower-outer { fill: #D08AA0; }
+  .hero .floral .flower { fill: #F5C4D0; }
+  .hero .floral .flower-inner { fill: #FCE4EC; }
+  .hero .floral .flower-light { fill: #FCE4EC; }
+  .hero .floral .leaf { fill: #A8C8B5; }
+  .hero .floral .leaf-dark { fill: #88A895; opacity: 0.75; }
+  .hero .floral .center { fill: #8C4A60; }
+  .hero .floral .wash { fill: rgba(252, 228, 236, 0.5); }
+  .hero .floral .wash-alt { fill: rgba(253, 212, 196, 0.4); }
+
+  .hide-mobile { display: block; }
+
+  /* ===== FALLING PETALS ===== */
+  @keyframes petalFallAnim {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(calc(110vh + 30px)) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 { transition-delay: 0.15s; }
+  .delay-2 { transition-delay: 0.3s; }
+  .delay-3 { transition-delay: 0.45s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .navbar { padding: 22px 30px; }
+    .navbar.scrolled { padding: 14px 30px; }
+    .floral-corner { width: 260px; height: 260px; }
+    .floral-sprig { width: 90px; height: 140px; }
+    .story-chapter { gap: 50px; }
+    .section-pad, .story, .details, .schedule, .entourage,
+    .gallery, .faq, .rsvp, .welcome { padding: 110px 30px; }
+  }
+
+  @media (max-width: 900px) {
+    .navbar { padding: 18px 20px; }
+    .navbar.scrolled { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-brand { font-size: 18px; }
+
+    .nav-links.mobile-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background: rgba(250, 246, 239, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 22px 32px;
+      gap: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .section-pad, .story, .details, .schedule, .entourage,
+    .gallery, .faq, .rsvp, .welcome {
+      padding: 90px 22px;
+    }
+
+    .quote-section, .messages-cta, .hashtag-section, .countdown-section {
+      padding: 80px 22px;
+    }
+
+    .hide-mobile { display: none; }
+
+    .floral-corner { width: 200px; height: 200px; opacity: 0.85; }
+    .floral-divider { width: 220px; height: 48px; }
+    .floral-top { width: 80px; height: 48px; }
+
+    .hero-frame { inset: 16px; }
+
+    .hero-names { font-size: clamp(54px, 14vw, 100px); }
+    .hero-tag { font-size: 10px; letter-spacing: 5px; margin-bottom: 28px; }
+    .hero-meta { gap: 14px; margin-top: 34px; }
+    .hero-meta-item { font-size: 10px; letter-spacing: 3px; }
+    .hero-scroll { bottom: 30px; font-size: 8px; }
+    .hero-scroll .line { height: 30px; }
+
+    .section-title { font-size: clamp(34px, 7vw, 52px); }
+    .section-number { font-size: 10px; letter-spacing: 4px; }
+    .section-lead { font-size: 17px; }
+
+    .welcome { padding-top: 80px; }
+    .welcome-date { font-size: 32px; }
+    .welcome-location { font-size: 10px; letter-spacing: 3px; }
+
+    .story-chapter,
+    .story-chapter.reverse {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      direction: ltr;
+      margin-bottom: 70px;
+    }
+
+    .story-pair { gap: 14px; max-width: 100%; }
+    .story-year-big { font-size: 24px; }
+    .story-line { font-size: 17px; }
+
+    .story-chapter-number { font-size: 60px; }
+    .story-chapter-title { font-size: 28px; }
+    .story-chapter-text { font-size: 16px; }
+    .story-image { aspect-ratio: 5/4; max-height: 400px; }
+
+    .quote-text { font-size: clamp(22px, 5.5vw, 36px); }
+
+    .details-events {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .events-sep {
+      width: 60px;
+      height: 1px;
+      margin: 0 auto;
+    }
+
+    .venue-name { font-size: 32px; }
+    .venue-location { font-size: 15px; margin-bottom: 40px; }
+    .event-time { font-size: 38px; }
+
+    .countdown { max-width: 100%; }
+    .countdown-item { padding: 14px 6px; border-right: 1px solid var(--line); }
+    .countdown-number { font-size: clamp(28px, 8vw, 44px); }
+    .countdown-unit { font-size: 9px; letter-spacing: 2px; margin-top: 8px; }
+    .countdown-label { font-size: 10px; letter-spacing: 4px; margin-bottom: 35px; }
+
+    .schedule-row {
+      grid-template-columns: 100px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+    }
+    .schedule-time { font-size: 20px; }
+    .schedule-info h4 { font-size: 11px; letter-spacing: 2px; }
+    .schedule-info p { font-size: 14px; }
+
+    .entourage-parents {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .entourage-group { margin-bottom: 50px; }
+    .entourage-group-title { font-size: 24px; }
+    .entourage-names { font-size: 15px; line-height: 2; }
+    .entourage-mini-divider { margin: 35px auto; }
+
+    .gallery-nav { width: 40px; height: 40px; font-size: 16px; }
+    .gallery-nav.prev { left: 12px; }
+    .gallery-nav.next { right: 12px; }
+    .gallery-stage { aspect-ratio: 4/3; }
+
+    .hashtag { font-size: clamp(32px, 8vw, 44px); }
+    .hashtag-desc { font-size: 14px; }
+
+    .full-image { height: 55vh; }
+    .full-image-caption { font-size: clamp(28px, 7vw, 40px); bottom: 30px; }
+
+    .faq-question { font-size: 17px; padding: 22px 0; }
+    .faq-answer p { font-size: 15px; }
+
+    .radio-group { grid-template-columns: 1fr; gap: 10px; }
+    .radio-option label { padding: 14px; font-size: 9px; letter-spacing: 2px; }
+    .rsvp-lead { font-size: 16px; }
+    .rsvp-deadline { font-size: 9px; letter-spacing: 3px; margin-bottom: 40px; }
+    .btn-submit { padding: 16px; font-size: 10px; letter-spacing: 4px; }
+
+    .messages-cta h3 { font-size: 28px; }
+    .messages-cta p { font-size: 15px; }
+    .btn-link { padding: 14px 32px; font-size: 9px; letter-spacing: 4px; }
+
+    .footer { padding: 80px 22px 40px; }
+    .footer-monogram { font-size: 56px; }
+    .footer-names { font-size: 22px; }
+    .footer-date { font-size: 10px; letter-spacing: 3px; }
+
+    .intro-monogram { font-size: clamp(70px, 18vw, 130px); }
+    .music-controls { bottom: 20px; right: 20px; }
+    .music-btn { width: 42px; height: 42px; font-size: 15px; }
+  }
+
+  @media (max-width: 560px) {
+    .navbar { padding: 14px 16px; }
+    .navbar.scrolled { padding: 10px 16px; }
+
+    .section-pad, .story, .details, .schedule, .entourage,
+    .gallery, .faq, .rsvp, .welcome {
+      padding: 70px 18px;
+    }
+
+    .quote-section, .messages-cta, .hashtag-section, .countdown-section {
+      padding: 60px 18px;
+    }
+
+    .floral-corner { width: 150px; height: 150px; opacity: 0.8; }
+    .floral-divider { width: 180px; height: 40px; }
+
+    .hero-frame { inset: 10px; }
+    .hero-tag { font-size: 9px; letter-spacing: 4px; }
+    .hero-meta { flex-direction: column; gap: 10px; margin-top: 26px; }
+    .hero-meta .dot { display: none; }
+
+    .section-title { font-size: clamp(30px, 8vw, 42px); }
+
+    .welcome-date { font-size: 26px; }
+
+    .story-chapter-number { font-size: 48px; margin-bottom: 12px; }
+    .story-chapter-title { font-size: 24px; }
+    .story-chapter-text { font-size: 15px; line-height: 1.8; }
+
+    .venue-name { font-size: 26px; }
+    .event-time { font-size: 32px; }
+    .quote-text { font-size: clamp(20px, 6vw, 28px); }
+
+    .schedule-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 18px 0;
+    }
+    .schedule-time { font-size: 18px; }
+
+    .gallery-stage { aspect-ratio: 1; }
+    .gallery-nav { width: 36px; height: 36px; font-size: 14px; }
+
+    .full-image { height: 45vh; }
+    .full-image-caption { font-size: clamp(24px, 8vw, 32px); bottom: 20px; padding: 0 20px; }
+
+    .footer-monogram { font-size: 44px; }
+    .footer-names { font-size: 18px; }
+
+    .intro-monogram { font-size: clamp(60px, 22vw, 100px); }
+    .music-controls { bottom: 16px; right: 16px; }
+    .music-btn { width: 40px; height: 40px; font-size: 14px; }
+
+    .nav-brand { font-size: 16px; letter-spacing: 0.1em; }
+  }
+
+  @media (max-width: 380px) {
+    .section-pad, .story, .details, .schedule, .entourage,
+    .gallery, .faq, .rsvp, .welcome { padding: 60px 14px; }
+
+    .hero-names { font-size: clamp(48px, 16vw, 80px); }
+    .section-title { font-size: 28px; }
+
+    .countdown-item { padding: 10px 4px; }
+    .countdown-number { font-size: 26px; }
+    .countdown-unit { font-size: 8px; letter-spacing: 1.5px; }
+
+    .floral-corner { width: 120px; height: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLORAL SVG SPRITE -->
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <defs>
+    <!-- ROSE: detailed layered petals -->
+    <symbol id="rose-sprite" viewBox="-40 -40 80 80">
+      <g>
+        <!-- outer petals -->
+        <path d="M -28 -5 Q -30 -20, -15 -28 Q 0 -32, 15 -28 Q 30 -20, 28 -5 Q 30 10, 20 22 Q 8 30, -8 30 Q -22 28, -28 15 Q -32 5, -28 -5 Z" class="flower-outer" opacity="0.85"/>
+        <!-- middle petals -->
+        <path d="M -18 -3 Q -20 -14, -10 -18 Q 2 -22, 12 -18 Q 20 -12, 18 -3 Q 20 8, 12 15 Q 2 20, -8 18 Q -16 14, -18 -3 Z" class="flower" opacity="0.9"/>
+        <!-- inner petals -->
+        <path d="M -10 -2 Q -12 -8, -5 -12 Q 2 -14, 8 -10 Q 12 -5, 10 2 Q 10 8, 5 11 Q -2 12, -7 10 Q -10 5, -10 -2 Z" class="flower-inner" opacity="0.95"/>
+        <!-- center swirl -->
+        <circle cx="0" cy="0" r="3" class="center"/>
+        <path d="M -3 -2 Q 0 -5, 3 -2 Q 2 2, 0 3 Q -2 1, -3 -2 Z" class="center" opacity="0.8"/>
+      </g>
+    </symbol>
+
+    <!-- LILY: 5 pointed petals -->
+    <symbol id="lily-sprite" viewBox="-30 -30 60 60">
+      <g>
+        <path d="M 0 -25 Q 8 -15, 5 0 Q 0 -4, -5 0 Q -8 -15, 0 -25 Z" class="flower-light" opacity="0.9"/>
+        <path d="M 24 -8 Q 14 -3, 4 3 Q 7 -2, 4 -7 Q 16 -16, 24 -8 Z" class="flower-light" opacity="0.9"/>
+        <path d="M 15 22 Q 6 12, 0 5 Q -3 10, -6 8 Q 2 20, 15 22 Z" class="flower-light" opacity="0.9"/>
+        <path d="M -15 22 Q -6 12, 0 5 Q 3 10, 6 8 Q -2 20, -15 22 Z" class="flower-light" opacity="0.9"/>
+        <path d="M -24 -8 Q -14 -3, -4 3 Q -7 -2, -4 -7 Q -16 -16, -24 -8 Z" class="flower-light" opacity="0.9"/>
+        <circle cx="0" cy="0" r="3" class="center"/>
+        <!-- stamens -->
+        <line x1="0" y1="0" x2="-2" y2="-6" stroke-width="0.8" opacity="0.6"/>
+        <line x1="0" y1="0" x2="4" y2="-4" stroke-width="0.8" opacity="0.6"/>
+        <line x1="0" y1="0" x2="-4" y2="-2" stroke-width="0.8" opacity="0.6"/>
+        <circle cx="-2" cy="-6" r="1" class="center" opacity="0.8"/>
+        <circle cx="4" cy="-4" r="1" class="center" opacity="0.8"/>
+        <circle cx="-4" cy="-2" r="1" class="center" opacity="0.8"/>
+      </g>
+    </symbol>
+
+    <!-- SMALL BLOSSOM: 5 round petals -->
+    <symbol id="blossom-sprite" viewBox="-12 -12 24 24">
+      <g>
+        <circle cx="0" cy="-7" r="4.5" class="flower" opacity="0.9"/>
+        <circle cx="6.7" cy="-2.2" r="4.5" class="flower" opacity="0.9"/>
+        <circle cx="4.1" cy="5.6" r="4.5" class="flower" opacity="0.9"/>
+        <circle cx="-4.1" cy="5.6" r="4.5" class="flower" opacity="0.9"/>
+        <circle cx="-6.7" cy="-2.2" r="4.5" class="flower" opacity="0.9"/>
+        <circle cx="0" cy="0" r="2.2" class="center"/>
+      </g>
+    </symbol>
+
+    <!-- ROSEBUD -->
+    <symbol id="bud-sprite" viewBox="-10 -14 20 28">
+      <g>
+        <path d="M 0 10 Q -6 0, -5 -8 Q 0 -12, 5 -8 Q 6 0, 0 10 Z" class="flower-outer" opacity="0.85"/>
+        <path d="M 0 8 Q -3 2, -2 -4 Q 0 -7, 2 -4 Q 3 2, 0 8 Z" class="flower" opacity="0.95"/>
+        <!-- sepal -->
+        <path d="M -5 -6 Q -8 -2, -6 4 M 5 -6 Q 8 -2, 6 4" fill="none" stroke-width="1" opacity="0.7"/>
+      </g>
+    </symbol>
+
+    <!-- LEAF cluster sprite -->
+    <symbol id="leaf-sprite" viewBox="-15 -8 30 16">
+      <ellipse class="leaf" cx="0" cy="0" rx="14" ry="5"/>
+      <path d="M -14 0 L 14 0" stroke-width="0.5" opacity="0.4"/>
+    </symbol>
+
+    <!-- CORNER FLORAL: LUSH watercolor-inspired cluster -->
+    <symbol id="floral-corner-sprite" viewBox="0 0 300 300">
+      <!-- Background wash for watercolor effect -->
+      <ellipse cx="50" cy="50" rx="100" ry="80" class="wash" opacity="0.35"/>
+      <ellipse cx="30" cy="100" rx="70" ry="90" class="wash-alt" opacity="0.3"/>
+
+      <!-- Large trailing leaves (back layer) -->
+      <g opacity="0.6">
+        <ellipse class="leaf-dark" cx="35" cy="25" rx="28" ry="9" transform="rotate(30 35 25)"/>
+        <ellipse class="leaf-dark" cx="75" cy="50" rx="32" ry="10" transform="rotate(45 75 50)"/>
+        <ellipse class="leaf-dark" cx="110" cy="95" rx="30" ry="9" transform="rotate(60 110 95)"/>
+        <ellipse class="leaf-dark" cx="95" cy="145" rx="32" ry="10" transform="rotate(80 95 145)"/>
+        <ellipse class="leaf-dark" cx="65" cy="185" rx="28" ry="9" transform="rotate(100 65 185)"/>
+        <ellipse class="leaf-dark" cx="25" cy="155" rx="24" ry="8" transform="rotate(140 25 155)"/>
+        <ellipse class="leaf-dark" cx="150" cy="40" rx="22" ry="7" transform="rotate(25 150 40)"/>
+      </g>
+
+      <!-- Medium leaves (mid layer) -->
+      <g opacity="0.75">
+        <ellipse class="leaf" cx="60" cy="40" rx="22" ry="7" transform="rotate(35 60 40)"/>
+        <ellipse class="leaf" cx="95" cy="75" rx="24" ry="8" transform="rotate(55 95 75)"/>
+        <ellipse class="leaf" cx="120" cy="120" rx="22" ry="7" transform="rotate(70 120 120)"/>
+        <ellipse class="leaf" cx="110" cy="170" rx="24" ry="8" transform="rotate(90 110 170)"/>
+        <ellipse class="leaf" cx="50" cy="125" rx="20" ry="7" transform="rotate(120 50 125)"/>
+        <ellipse class="leaf" cx="175" cy="70" rx="18" ry="6" transform="rotate(30 175 70)"/>
+      </g>
+
+      <!-- Branches (subtle) -->
+      <path d="M 10 10 Q 80 60, 130 130 Q 160 180, 120 230" fill="none" stroke-width="1" opacity="0.4"/>
+      <path d="M 20 30 Q 60 50, 90 90 Q 120 130, 100 180" fill="none" stroke-width="0.8" opacity="0.3"/>
+
+      <!-- MAIN ROSE (largest, focal) -->
+      <g transform="translate(120, 80) scale(1.1)">
+        <use href="#rose-sprite"/>
+      </g>
+
+      <!-- Second rose -->
+      <g transform="translate(70, 155) scale(0.9)">
+        <use href="#rose-sprite"/>
+      </g>
+
+      <!-- Lily accent -->
+      <g transform="translate(170, 130) scale(0.75)">
+        <use href="#lily-sprite"/>
+      </g>
+
+      <!-- Small blossoms scattered -->
+      <g transform="translate(40, 75) scale(0.9)"><use href="#blossom-sprite"/></g>
+      <g transform="translate(155, 200) scale(0.8)"><use href="#blossom-sprite"/></g>
+      <g transform="translate(90, 110) scale(0.6)"><use href="#blossom-sprite"/></g>
+      <g transform="translate(200, 55) scale(0.5)"><use href="#blossom-sprite"/></g>
+
+      <!-- Rosebuds -->
+      <g transform="translate(25, 40) rotate(-20) scale(0.9)"><use href="#bud-sprite"/></g>
+      <g transform="translate(145, 175) rotate(30) scale(0.85)"><use href="#bud-sprite"/></g>
+      <g transform="translate(180, 95) rotate(-15) scale(0.75)"><use href="#bud-sprite"/></g>
+
+      <!-- Tiny filler dots/berries -->
+      <circle cx="50" cy="190" r="3" class="flower" opacity="0.7"/>
+      <circle cx="55" cy="200" r="2.5" class="flower" opacity="0.7"/>
+      <circle cx="130" cy="45" r="3" class="flower" opacity="0.7"/>
+      <circle cx="165" cy="170" r="2.5" class="flower" opacity="0.7"/>
+      <circle cx="195" cy="120" r="2" class="flower" opacity="0.6"/>
+      <circle cx="15" cy="110" r="2" class="flower" opacity="0.6"/>
+      <circle cx="225" cy="85" r="2" class="flower" opacity="0.6"/>
+
+      <!-- Tiny leaf fillers -->
+      <ellipse class="leaf" cx="155" cy="15" rx="8" ry="3" transform="rotate(20 155 15)" opacity="0.6"/>
+      <ellipse class="leaf" cx="210" cy="160" rx="10" ry="3.5" transform="rotate(45 210 160)" opacity="0.5"/>
+      <ellipse class="leaf" cx="30" cy="210" rx="9" ry="3" transform="rotate(160 30 210)" opacity="0.5"/>
+    </symbol>
+
+    <!-- DIVIDER FLORAL: central rose with flanking leaves -->
+    <symbol id="floral-divider-sprite" viewBox="0 0 240 60">
+      <!-- Center Rose -->
+      <g transform="translate(120, 30) scale(0.7)">
+        <use href="#rose-sprite"/>
+      </g>
+      <!-- Left trailing leaves -->
+      <ellipse class="leaf" cx="90" cy="25" rx="14" ry="5" transform="rotate(-15 90 25)" opacity="0.8"/>
+      <ellipse class="leaf" cx="70" cy="30" rx="16" ry="5.5" transform="rotate(-5 70 30)" opacity="0.7"/>
+      <ellipse class="leaf" cx="50" cy="33" rx="12" ry="4.5" transform="rotate(5 50 33)" opacity="0.6"/>
+      <ellipse class="leaf" cx="85" cy="40" rx="10" ry="3.5" transform="rotate(15 85 40)" opacity="0.6"/>
+      <ellipse class="leaf" cx="62" cy="42" rx="9" ry="3" transform="rotate(20 62 42)" opacity="0.5"/>
+      <circle cx="38" cy="30" r="3" class="flower" opacity="0.75"/>
+      <circle cx="42" cy="38" r="2" class="flower" opacity="0.65"/>
+      <g transform="translate(68, 18) scale(0.5)"><use href="#blossom-sprite"/></g>
+      <!-- Right trailing leaves (mirror) -->
+      <ellipse class="leaf" cx="150" cy="25" rx="14" ry="5" transform="rotate(15 150 25)" opacity="0.8"/>
+      <ellipse class="leaf" cx="170" cy="30" rx="16" ry="5.5" transform="rotate(5 170 30)" opacity="0.7"/>
+      <ellipse class="leaf" cx="190" cy="33" rx="12" ry="4.5" transform="rotate(-5 190 33)" opacity="0.6"/>
+      <ellipse class="leaf" cx="155" cy="40" rx="10" ry="3.5" transform="rotate(-15 155 40)" opacity="0.6"/>
+      <ellipse class="leaf" cx="178" cy="42" rx="9" ry="3" transform="rotate(-20 178 42)" opacity="0.5"/>
+      <circle cx="202" cy="30" r="3" class="flower" opacity="0.75"/>
+      <circle cx="198" cy="38" r="2" class="flower" opacity="0.65"/>
+      <g transform="translate(172, 18) scale(0.5)"><use href="#blossom-sprite"/></g>
+    </symbol>
+
+    <!-- VERTICAL SPRIG: branch with flowers for section sides -->
+    <symbol id="floral-sprig-sprite" viewBox="0 0 120 180">
+      <!-- Main curving stem -->
+      <path d="M 20 5 Q 50 50, 40 100 Q 30 140, 50 175" fill="none" stroke-width="1.2" opacity="0.7"/>
+      <!-- Side branches -->
+      <path d="M 40 30 Q 70 40, 85 55" fill="none" stroke-width="0.8" opacity="0.5"/>
+      <path d="M 42 90 Q 70 95, 95 105" fill="none" stroke-width="0.8" opacity="0.5"/>
+      <path d="M 35 140 Q 60 145, 80 160" fill="none" stroke-width="0.8" opacity="0.5"/>
+      <!-- Leaves -->
+      <ellipse class="leaf" cx="30" cy="25" rx="8" ry="3" transform="rotate(40 30 25)" opacity="0.7"/>
+      <ellipse class="leaf" cx="55" cy="40" rx="9" ry="3.5" transform="rotate(25 55 40)" opacity="0.7"/>
+      <ellipse class="leaf" cx="75" cy="50" rx="8" ry="3" transform="rotate(15 75 50)" opacity="0.6"/>
+      <ellipse class="leaf" cx="40" cy="70" rx="9" ry="3.5" transform="rotate(80 40 70)" opacity="0.7"/>
+      <ellipse class="leaf" cx="60" cy="95" rx="10" ry="4" transform="rotate(10 60 95)" opacity="0.7"/>
+      <ellipse class="leaf" cx="85" cy="103" rx="9" ry="3.5" transform="rotate(20 85 103)" opacity="0.6"/>
+      <ellipse class="leaf" cx="32" cy="120" rx="8" ry="3" transform="rotate(100 32 120)" opacity="0.7"/>
+      <ellipse class="leaf" cx="55" cy="145" rx="10" ry="4" transform="rotate(25 55 145)" opacity="0.7"/>
+      <ellipse class="leaf" cx="72" cy="160" rx="8" ry="3" transform="rotate(10 72 160)" opacity="0.6"/>
+      <!-- Flowers -->
+      <g transform="translate(88, 60)">
+        <circle cx="0" cy="-5" r="3.5" class="flower" opacity="0.9"/>
+        <circle cx="4.8" cy="-1.5" r="3.5" class="flower" opacity="0.9"/>
+        <circle cx="3" cy="4" r="3.5" class="flower" opacity="0.9"/>
+        <circle cx="-3" cy="4" r="3.5" class="flower" opacity="0.9"/>
+        <circle cx="-4.8" cy="-1.5" r="3.5" class="flower" opacity="0.9"/>
+        <circle cx="0" cy="0" r="2" class="center"/>
+      </g>
+      <g transform="translate(98, 108) scale(0.85)">
+        <circle cx="0" cy="-5" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="4.8" cy="-1.5" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="3" cy="4" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="-3" cy="4" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="-4.8" cy="-1.5" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="0" cy="0" r="2" class="center"/>
+      </g>
+      <g transform="translate(83, 165) scale(0.75)">
+        <circle cx="0" cy="-5" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="4.8" cy="-1.5" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="3" cy="4" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="-3" cy="4" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="-4.8" cy="-1.5" r="3.5" class="flower" opacity="0.85"/>
+        <circle cx="0" cy="0" r="2" class="center"/>
+      </g>
+      <!-- Small buds -->
+      <circle cx="45" cy="55" r="2" class="flower" opacity="0.6"/>
+      <circle cx="25" cy="85" r="2" class="flower" opacity="0.6"/>
+      <circle cx="50" cy="130" r="2" class="flower" opacity="0.6"/>
+    </symbol>
+
+    <!-- TOP ORNAMENT: small centered flower arrangement -->
+    <symbol id="floral-top-sprite" viewBox="0 0 100 60">
+      <path d="M 20 55 Q 35 40, 50 42 Q 65 40, 80 55" fill="none" stroke-width="0.8" opacity="0.6"/>
+      <ellipse class="leaf" cx="32" cy="48" rx="7" ry="2.5" transform="rotate(-20 32 48)" opacity="0.7"/>
+      <ellipse class="leaf" cx="68" cy="48" rx="7" ry="2.5" transform="rotate(20 68 48)" opacity="0.7"/>
+      <ellipse class="leaf" cx="40" cy="40" rx="6" ry="2" transform="rotate(-40 40 40)" opacity="0.6"/>
+      <ellipse class="leaf" cx="60" cy="40" rx="6" ry="2" transform="rotate(40 60 40)" opacity="0.6"/>
+      <g transform="translate(50, 30)">
+        <circle cx="0" cy="-6" r="4" class="flower" opacity="0.9"/>
+        <circle cx="5.7" cy="-1.8" r="4" class="flower" opacity="0.9"/>
+        <circle cx="3.5" cy="4.8" r="4" class="flower" opacity="0.9"/>
+        <circle cx="-3.5" cy="4.8" r="4" class="flower" opacity="0.9"/>
+        <circle cx="-5.7" cy="-1.8" r="4" class="flower" opacity="0.9"/>
+        <circle cx="0" cy="0" r="2.2" class="center"/>
+      </g>
+      <circle cx="28" cy="30" r="2.5" class="flower" opacity="0.7"/>
+      <circle cx="72" cy="30" r="2.5" class="flower" opacity="0.7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- INTRO OVERLAY -->
+<div class="intro-overlay" id="introOverlay" onclick="enterSite()">
+  <div class="intro-inner">
+    <div class="intro-monogram">Nikki &amp; Don</div>
+    <div class="line"></div>
+    <p>Tap to Enter</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-brand">N &amp; D</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#entourage">Entourage</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#rsvp">RSVP</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="images/fde49c1b-7b48-4675-bcdd-0593c8b2574d.jpg" alt="Nikki and Don">
+  </div>
+  <div class="hero-frame"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Together With Their Families</p>
+    <h1 class="hero-names">
+      Nikki
+      <span class="hero-amp">&amp;</span>
+      Don
+    </h1>
+    <div class="hero-meta">
+      <span class="hero-meta-item">June 20, 2026</span>
+      <span class="dot"></span>
+      <span class="hero-meta-item">Urdaneta, Pangasinan</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="welcome">
+  <div class="floral floral-corner top-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner top-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <p class="section-number">THE CEREMONY · 01</p>
+  <h2 class="section-title">We're Getting<br>Married</h2>
+  <p class="welcome-date">Saturday, the twentieth of June<br>two thousand twenty-six</p>
+  <p class="welcome-location">Urdaneta Cultural Center &bull; Pangasinan</p>
+  <div class="floral floral-divider" style="margin-top: 40px;"><svg><use href="#floral-divider-sprite"/></svg></div>
+</section>
+
+<!-- FULL IMAGE -->
+<div class="full-image">
+  <img src="images/ourstory/IMG_4124.JPG" alt="Nikki and Don">
+  <p class="full-image-caption">Forever begins here</p>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-simple">
+    <p class="section-number fade-in">OUR STORY</p>
+    <h2 class="section-title fade-in">From High School Sweethearts<br>to Forever</h2>
+    <div class="story-pair fade-in">
+      <div class="story-pair-img">
+        <img src="images/ourstory/IMG_4125.JPG" alt="Nikki and Don">
+      </div>
+      <div class="story-pair-img">
+        <img src="images/ourstory/IMG_4138.JPG" alt="Nikki and Don">
+      </div>
+    </div>
+    <div class="story-tagline fade-in">
+      <p class="story-year-big">2011 &mdash; Where It All Began</p>
+      <p class="story-line">Together for 14 years.</p>
+      <p class="story-line">Now officially tying the knot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="floral floral-corner top-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner top-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <p class="quote-text fade-in">I have found <em>the one</em> whom my soul loves.</p>
+  <div class="floral floral-divider fade-in delay-1"><svg><use href="#floral-divider-sprite"/></svg></div>
+  <p class="quote-attr fade-in delay-1">Song of Solomon 3:4</p>
+</section>
+
+<!-- DETAILS -->
+<section class="details" id="details">
+  <div class="floral floral-corner top-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="details-header">
+    <p class="section-number fade-in">THE CELEBRATION · 02</p>
+    <h2 class="section-title fade-in">Wedding Details</h2>
+    <div class="floral floral-divider fade-in"><svg><use href="#floral-divider-sprite"/></svg></div>
+  </div>
+
+  <div class="details-main">
+    <h3 class="venue-name fade-in">Balikbayan Hall</h3>
+    <p class="venue-location fade-in delay-1">3rd Floor, Urdaneta City Cultural and Sports Complex<br>June 20, 2026</p>
+
+    <div class="details-events">
+      <div class="event-block fade-in">
+        <p class="event-label">The Ceremony</p>
+        <p class="event-time">2:30 PM</p>
+        <p class="event-place">Exchange of sacred vows</p>
+      </div>
+      <div class="events-sep fade-in delay-1"></div>
+      <div class="event-block fade-in delay-2">
+        <p class="event-label">The Reception</p>
+        <p class="event-time">4:00 PM</p>
+        <p class="event-place">Dinner, toasts &amp; dancing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <p class="countdown-label fade-in">Counting the Moments</p>
+  <div class="countdown fade-in">
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-days">000</div>
+      <div class="countdown-unit">Days</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-hours">00</div>
+      <div class="countdown-unit">Hours</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-mins">00</div>
+      <div class="countdown-unit">Minutes</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="cd-secs">00</div>
+      <div class="countdown-unit">Seconds</div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL IMAGE 2 -->
+<div class="full-image">
+  <img src="images/53d72540-7ce6-4526-ae9e-230ee96a5edc.jpg" alt="Our moment">
+  <p class="full-image-caption">With love, always</p>
+</div>
+
+<!-- GENTLE NOTE -->
+<section class="gentle-note">
+  <div class="gentle-note-card fade-in">
+    <p class="gentle-note-label">Gentle Note</p>
+    <h3 class="gentle-note-title">Invited Guests Only</h3>
+    <div class="gentle-note-divider"></div>
+    <p class="gentle-note-text">With love and respect, we kindly ask that this invitation be honored for invited guests only.</p>
+    <p class="gentle-note-emphasis">No plus ones, please.</p>
+  </div>
+</section>
+
+<!-- ENTOURAGE -->
+<section class="entourage" id="entourage">
+  <div class="floral floral-corner top-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="entourage-header">
+    <p class="section-number fade-in">WITH LOVE · 03</p>
+    <h2 class="section-title fade-in">The Entourage</h2>
+    <div class="floral floral-divider fade-in"><svg><use href="#floral-divider-sprite"/></svg></div>
+  </div>
+
+  <div class="entourage-parents fade-in">
+    <div>
+      <p class="entourage-group-label">Parents of the Bride</p>
+      <p class="entourage-names">Marcelino Fernandez Jr.<br>Lolita Siababa</p>
+    </div>
+    <div>
+      <p class="entourage-group-label">Parents of the Groom</p>
+      <p class="entourage-names">Zenaida Reyes<br>Fernando Reyes &dagger;</p>
+    </div>
+  </div>
+
+  <div class="entourage-mini-divider"></div>
+
+  <div class="entourage-parents fade-in">
+    <div>
+      <p class="entourage-group-label">Maid of Honor</p>
+      <p class="entourage-names">Diana Rose Dela Cruz</p>
+    </div>
+    <div>
+      <p class="entourage-group-label">Best Man</p>
+      <p class="entourage-names">Neil Christian Butalon</p>
+    </div>
+  </div>
+
+  <div class="entourage-mini-divider"></div>
+
+  <div class="entourage-group fade-in">
+    <h3 class="entourage-group-title">Bridesmaids &amp; Groomsmen</h3>
+    <p class="entourage-names">
+      Alejon Dela Cruz <span class="amp">&amp;</span> Ma. Rhea Aquino<br>
+      Jao Asuncion <span class="amp">&amp;</span> Faith Licup<br>
+      Emmanuel Bautista <span class="amp">&amp;</span> Grace Ann Alfeche<br>
+      Clark Aquino <span class="amp">&amp;</span> Prayed Joy Cadiz<br>
+      Ryhenn Castro <span class="amp">&amp;</span> Paula Mae Rubang
+    </p>
+  </div>
+
+  <div class="entourage-mini-divider"></div>
+
+  <div class="entourage-group fade-in">
+    <p class="entourage-group-label">Secondary Sponsors</p>
+    <h3 class="entourage-group-title">Candle, Cord &amp; Veil</h3>
+    <p class="entourage-names">
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">CANDLE</em><br>
+      Jonathan Luke Mallari <span class="amp">&amp;</span> Mercy Anne Acosta<br><br>
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">CORD</em><br>
+      Marc Ian Japhet Fernandez <span class="amp">&amp;</span> Wella Kathleen Brunio<br><br>
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">VEIL</em><br>
+      Lance Daniel Sico <span class="amp">&amp;</span> Jirah Denille Reyes
+    </p>
+  </div>
+
+  <div class="entourage-mini-divider"></div>
+
+  <div class="entourage-group fade-in">
+    <h3 class="entourage-group-title">Bearers</h3>
+    <p class="entourage-group-sub">Ring, Coin &amp; Bible</p>
+    <p class="entourage-names">
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">RING BEARER</em><br>
+      Christian Mikee Fernandez<br><br>
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">COIN BEARERS</em><br>
+      John Paul Pasana <span class="amp">&amp;</span> Romelene Sanchez<br><br>
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">BIBLE BEARER</em><br>
+      LG Canutab
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="floral floral-corner top-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="gallery-header">
+    <p class="section-number fade-in">MEMORIES · 04</p>
+    <h2 class="section-title fade-in">Our Gallery</h2>
+    <div class="floral floral-divider fade-in"><svg><use href="#floral-divider-sprite"/></svg></div>
+  </div>
+
+  <div class="gallery-slideshow fade-in">
+    <div class="gallery-stage" id="galleryStage">
+      <div class="gallery-slide active" onclick="openLightbox(this)"><img src="images/25dfbeef-508a-49b2-ac80-9a09495322b4.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/53d72540-7ce6-4526-ae9e-230ee96a5edc.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/5441afe5-9625-40fd-b552-79daf54ee25d.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/74d8fde1-5bee-4bd8-b3a6-748a284c1f07.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/IMG_20260301_152336085.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/cfdc44b5-fdf4-475d-adde-7590c7160032.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/f43d9bc1-c6ae-4c97-b0b2-c81fb5f5d832.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/fde49c1b-7b48-4675-bcdd-0593c8b2574d.jpg" alt="Gallery"></div>
+      <button class="gallery-nav prev" onclick="event.stopPropagation(); prevGallerySlide();">&#8592;</button>
+      <button class="gallery-nav next" onclick="event.stopPropagation(); nextGallerySlide();">&#8594;</button>
+    </div>
+    <p class="gallery-counter fade-in">
+      <span class="current" id="galleryCurrent">01</span>
+      /
+      <span class="total" id="galleryTotal">10</span>
+    </p>
+    <div class="gallery-dots" id="galleryDots"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="floral floral-corner top-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="faq-header">
+    <p class="section-number fade-in">INFORMATION · 05</p>
+    <h2 class="section-title fade-in">Things To Know</h2>
+    <div class="floral floral-divider fade-in"><svg><use href="#floral-divider-sprite"/></svg></div>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What time should I arrive?
+        <span class="toggle">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We recommend arriving by 1:30 PM to allow time for registration and seating. The ceremony will begin promptly at 2:00 PM.</p>
+      </div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is there a dress code?
+        <span class="toggle">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We kindly request semi-formal or formal attire in earth tones, taupe, or muted colors. Please avoid wearing all-white or all-black outfits.</p>
+      </div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I bring a plus one?
+        <span class="toggle">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Due to limited seating, we can only accommodate those named on the invitation. We appreciate your understanding.</p>
+      </div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is parking available?
+        <span class="toggle">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, there is ample parking available at Urdaneta Cultural Center for all guests.</p>
+      </div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What about gifts?
+        <span class="toggle">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Your presence at our wedding is the greatest gift of all. However, if you wish to give a gift, monetary gifts are preferred.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGES CTA -->
+<section class="messages-cta">
+  <div class="messages-cta-inner">
+    <h3 class="fade-in">Notes of Love</h3>
+    <p class="fade-in delay-1">Beautiful words from those who hold a special place in our hearts.</p>
+    <a href="messages.php" class="btn-link fade-in delay-2">View All Messages</a>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp" id="rsvp">
+  <div class="floral floral-corner top-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner top-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-left"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-right"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="rsvp-container">
+    <p class="section-number fade-in">KINDLY RESPOND · 06</p>
+    <h2 class="section-title fade-in">RSVP</h2>
+    <div class="section-divider fade-in"></div>
+    <p class="rsvp-lead fade-in">We would be honored by your presence as we begin this new chapter of our lives together.</p>
+    <p class="rsvp-deadline fade-in delay-1">Kindly respond by May 20, 2026</p>
+
+    <form id="rsvpForm" onsubmit="submitRsvp(event)" class="fade-in delay-1">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Your email" required>
+      </div>
+      <div class="form-group">
+        <label>Will You Attend?</label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" name="attendance" id="accept3" value="accept" required>
+            <label for="accept3">Joyfully Accept</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="attendance" id="decline3" value="decline">
+            <label for="decline3">Respectfully Decline</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea name="message" placeholder="Write your wishes..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Response</button>
+    </form>
+
+    <div class="rsvp-success" id="rsvpSuccess">
+      <div class="mark">&#10003;</div>
+      <h3>Thank You</h3>
+      <p>Your response has been recorded. We look forward to celebrating with you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="floral floral-top"><svg><use href="#floral-top-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-left" style="opacity: 0.25;"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="floral floral-corner bottom-right" style="opacity: 0.25;"><svg><use href="#floral-corner-sprite"/></svg></div>
+  <div class="footer-monogram">N &amp; D</div>
+  <p class="footer-names">Nikki &amp; Don</p>
+  <p class="footer-date">June 20, 2026</p>
+  <p class="footer-made">Made with love, for our family and friends</p>
+</footer>
+
+<!-- MUSIC -->
+<div class="music-controls">
+  <div class="volume-slider-wrap">
+    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50" oninput="changeVolume(this.value)">
+  </div>
+  <div class="music-btn" id="musicPlayer" onclick="toggleMusic()">
+    <span class="music-icon">&#9835;</span>
+  </div>
+</div>
+<div id="ytPlayerWrap" style="position:fixed;bottom:0;right:0;width:200px;height:200px;opacity:0.001;pointer-events:none;z-index:-1;">
+  <div id="ytPlayer"></div>
+</div>
+
+<script>
+  // ===== RESET SCROLL ON REFRESH =====
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('beforeunload', function() { window.scrollTo(0, 0); });
+  window.scrollTo(0, 0);
+
+  // ===== INTRO =====
+  let entered = false;
+  function enterSite() {
+    if (entered) return;
+    entered = true;
+    document.getElementById('introOverlay').classList.add('hidden');
+    document.getElementById('navbar').classList.add('visible');
+    autoPlayMusic();
+    spawnPetalBurst();
+    setTimeout(startAutoScroll, 1500);
+  }
+
+  // ===== PETAL COLORS (pink palette) =====
+  const petalColors = [
+    'rgba(245, 134, 168, 0.75)',
+    'rgba(250, 184, 200, 0.8)',
+    'rgba(253, 200, 216, 0.8)',
+    'rgba(242, 168, 190, 0.7)',
+    'rgba(253, 216, 224, 0.85)',
+    'rgba(192, 80, 120, 0.6)',
+    'rgba(251, 224, 232, 0.75)'
+  ];
+
+  function createPetalEl(cssExtra) {
+    const p = document.createElement('div');
+    const size = 10 + Math.random() * 14;
+    p.style.cssText = 'position:fixed;top:-30px;pointer-events:none;border-radius:50% 0 50% 0;'
+      + 'width:' + size + 'px;height:' + (size*1.5) + 'px;'
+      + 'background:' + petalColors[Math.floor(Math.random()*petalColors.length)] + ';'
+      + 'left:' + (Math.random()*100) + 'vw;' + cssExtra;
+    return p;
+  }
+
+  function spawnPetalBurst() {
+    for (let i = 0; i < 35; i++) {
+      setTimeout(function() {
+        const dur = 4 + Math.random() * 4;
+        const p = createPetalEl('z-index:9998;animation:petalFallAnim ' + dur + 's linear forwards;');
+        document.body.appendChild(p);
+        setTimeout(function() { p.remove(); }, (dur+1)*1000);
+      }, i * 80);
+    }
+    setTimeout(startFlowingPetals, 2500);
+  }
+
+  function startFlowingPetals() {
+    let active = 0;
+    const max = 15;
+    function make() {
+      if (active >= max) return;
+      const dur = 8 + Math.random() * 10;
+      const delay = Math.random() * 2;
+      const p = createPetalEl('z-index:40;animation:petalFallAnim ' + dur + 's ' + delay + 's linear infinite;');
+      document.body.appendChild(p);
+      active++;
+      setTimeout(function() { p.remove(); active--; }, (dur + delay + 3) * 1000);
+    }
+    setInterval(function() {
+      const batch = 1 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < batch; i++) setTimeout(make, i * 500);
+    }, 2000);
+    for (let i = 0; i < 8; i++) setTimeout(make, i * 300);
+  }
+
+  // ===== COUNTDOWN =====
+  function updateCountdown() {
+    const wedding = new Date('June 20, 2026 14:00:00').getTime();
+    const now = new Date().getTime();
+    const diff = wedding - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+    document.getElementById('cd-days').textContent = Math.floor(diff/(1000*60*60*24));
+    document.getElementById('cd-hours').textContent = String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(Math.floor((diff%(1000*60))/1000)).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ===== SCROLL REVEAL =====
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+  // ===== NAVBAR SCROLL =====
+  window.addEventListener('scroll', function() {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 100) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // ===== MOBILE NAV =====
+  function toggleMobile() {
+    document.getElementById('navLinks').classList.toggle('mobile-open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('navLinks').classList.remove('mobile-open');
+    });
+  });
+
+  // ===== FAQ =====
+  function toggleFaq(btn) { btn.parentElement.classList.toggle('active'); }
+
+  // ===== LIGHTBOX =====
+  function openLightbox(el) {
+    document.getElementById('lightboxImg').src = el.querySelector('img').src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+
+  // ===== GALLERY SLIDESHOW =====
+  const gallerySlides = document.querySelectorAll('.gallery-slide');
+  let galleryIdx = 0;
+  const galleryDotsEl = document.getElementById('galleryDots');
+
+  if (galleryDotsEl && gallerySlides.length) {
+    document.getElementById('galleryTotal').textContent = String(gallerySlides.length).padStart(2, '0');
+    gallerySlides.forEach(function(_, i) {
+      const dot = document.createElement('button');
+      dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = function() { goToGallerySlide(i); };
+      galleryDotsEl.appendChild(dot);
+    });
+  }
+
+  function showGallerySlide(i) {
+    gallerySlides.forEach(function(s) { s.classList.remove('active'); });
+    gallerySlides[i].classList.add('active');
+    const dots = galleryDotsEl.querySelectorAll('.gallery-dot');
+    dots.forEach(function(d) { d.classList.remove('active'); });
+    if (dots[i]) dots[i].classList.add('active');
+    document.getElementById('galleryCurrent').textContent = String(i + 1).padStart(2, '0');
+    galleryIdx = i;
+  }
+
+  function nextGallerySlide() { showGallerySlide((galleryIdx + 1) % gallerySlides.length); }
+  function prevGallerySlide() { showGallerySlide((galleryIdx - 1 + gallerySlides.length) % gallerySlides.length); }
+  function goToGallerySlide(i) { showGallerySlide(i); }
+
+  // Auto-advance every 5 seconds
+  let galleryAutoPlay = setInterval(nextGallerySlide, 5000);
+
+  // Pause on hover
+  const galleryStage = document.getElementById('galleryStage');
+  if (galleryStage) {
+    galleryStage.addEventListener('mouseenter', function() { clearInterval(galleryAutoPlay); });
+    galleryStage.addEventListener('mouseleave', function() {
+      galleryAutoPlay = setInterval(nextGallerySlide, 5000);
+    });
+  }
+
+  // ===== RSVP =====
+  function submitRsvp(e) {
+    e.preventDefault();
+    const form = document.getElementById('rsvpForm');
+    const fd = new FormData(form);
+    fetch('rsvp_submit.php', { method: 'POST', body: fd })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        form.style.display = 'none';
+        document.getElementById('rsvpSuccess').classList.add('show');
+      })
+      .catch(function() {
+        form.style.display = 'none';
+        document.getElementById('rsvpSuccess').classList.add('show');
+      });
+  }
+
+  // ===== MUSIC (YouTube API) =====
+  let ytReady = false, ytPlayer = null, musicPlaying = false;
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+
+  function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('ytPlayer', {
+      height: '200', width: '200', videoId: 'BrE9SOqhBEM',
+      playerVars: { autoplay: 0, loop: 1, playlist: 'BrE9SOqhBEM', controls: 0 },
+      events: {
+        onReady: function(e) {
+          ytReady = true;
+          e.target.setVolume(50);
+          e.target.unMute();
+        }
+      }
+    });
+  }
+
+  function toggleMusic() {
+    if (!ytReady || !ytPlayer) return;
+    const btn = document.getElementById('musicPlayer');
+    if (musicPlaying) {
+      ytPlayer.pauseVideo();
+      btn.classList.remove('playing');
+      musicPlaying = false;
+    } else {
+      ytPlayer.playVideo();
+      btn.classList.add('playing');
+      musicPlaying = true;
+    }
+  }
+
+  function changeVolume(val) {
+    if (ytReady && ytPlayer) {
+      ytPlayer.setVolume(parseInt(val));
+      if (parseInt(val) === 0) ytPlayer.mute(); else ytPlayer.unMute();
+    }
+  }
+
+  function autoPlayMusic() {
+    if (ytReady && ytPlayer) {
+      ytPlayer.playVideo();
+      document.getElementById('musicPlayer').classList.add('playing');
+      musicPlaying = true;
+    } else {
+      setTimeout(autoPlayMusic, 500);
+    }
+  }
+
+  // ===== AUTO SCROLL =====
+  let autoScrollActive = false, autoScrollRAF = null;
+  function startAutoScroll() {
+    autoScrollActive = true;
+    const speed = 0.8;
+    function step() {
+      if (!autoScrollActive) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= max) { autoScrollActive = false; return; }
+      window.scrollBy(0, speed);
+      autoScrollRAF = requestAnimationFrame(step);
+    }
+    autoScrollRAF = requestAnimationFrame(step);
+    const stop = function() {
+      autoScrollActive = false;
+      if (autoScrollRAF) cancelAnimationFrame(autoScrollRAF);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('mousedown', stop);
+      window.removeEventListener('keydown', stop);
+    };
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('mousedown', stop);
+    window.addEventListener('keydown', stop);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+# RSVP submission data (real guest data — keep private)
+data/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
