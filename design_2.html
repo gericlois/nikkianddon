@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nikki & Don | June 20, 2026</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&family=Pinyon+Script&family=Italiana&family=Tenor+Sans&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -307,148 +307,133 @@
       transition: all 0.3s;
     }
 
-    /* ===== HERO ===== */
+    /* ===== HERO (editorial style) ===== */
     .hero {
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
+      background: var(--ivory);
     }
 
-    .hero-image {
-      position: relative;
-      overflow: hidden;
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
 
-    .hero-image img {
+    .hero-bg img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.85) saturate(0.9);
+      filter: brightness(0.78) saturate(0.92);
     }
 
-    .hero-image::after {
+    .hero-bg::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent 60%, var(--ivory) 100%);
+      background: linear-gradient(180deg, rgba(92, 74, 90, 0.2) 0%, rgba(92, 74, 90, 0.4) 100%);
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 40px;
+      border: 1px solid rgba(255, 253, 254, 0.35);
+      z-index: 2;
+      pointer-events: none;
     }
 
     .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 80px 80px 80px 60px;
       position: relative;
-    }
-
-    .hero-content::before {
-      content: '';
-      position: absolute;
-      top: 15%;
-      right: 10%;
-      width: 300px;
-      height: 300px;
-      border: 1px solid var(--gold-light);
-      border-radius: 50%;
-      opacity: 0.2;
-    }
-
-    .hero-content::after {
-      content: '';
-      position: absolute;
-      bottom: 15%;
-      left: 5%;
-      width: 200px;
-      height: 200px;
-      border: 1px solid var(--sage-light);
-      border-radius: 50%;
-      opacity: 0.15;
+      z-index: 3;
+      text-align: center;
+      color: #FFFDFE;
+      padding: 40px 20px;
     }
 
     .hero-tag {
-      font-family: 'Cinzel', serif;
+      font-family: 'Tenor Sans', sans-serif;
       font-size: 11px;
-      letter-spacing: 6px;
+      letter-spacing: 8px;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 2;
+      color: rgba(255, 253, 254, 0.85);
+      margin-bottom: 40px;
     }
 
     .hero-names {
-      font-family: 'Pinyon Script', cursive;
-      font-size: clamp(52px, 7vw, 90px);
-      color: var(--charcoal);
-      line-height: 1.1;
-      margin-bottom: 30px;
-      position: relative;
-      z-index: 2;
+      font-family: 'Italiana', serif;
+      font-size: clamp(60px, 12vw, 180px);
+      line-height: 0.95;
+      color: #FFFDFE;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+      margin-bottom: 0;
     }
 
-    .hero-names .amp {
+    .hero-amp {
       display: block;
-      font-size: 0.45em;
-      color: var(--sage);
-      margin: -5px 0 -5px 20px;
-    }
-
-    .hero-line {
-      width: 80px;
-      height: 1px;
-      background: var(--gold);
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-date {
-      font-family: 'Cinzel', serif;
-      font-size: 14px;
-      letter-spacing: 5px;
-      color: var(--text-medium);
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-venue {
-      font-family: 'Lora', serif;
-      font-size: 14px;
+      font-family: 'Italiana', serif;
+      font-size: 0.35em;
+      color: var(--gold-light);
+      margin: 10px 0;
+      font-weight: 400;
       font-style: italic;
-      color: var(--text-light);
-      position: relative;
-      z-index: 2;
+    }
+
+    .hero-meta {
+      margin-top: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255, 253, 254, 0.9);
+    }
+
+    .hero-meta .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-light);
     }
 
     .hero-scroll {
       position: absolute;
-      bottom: 40px;
+      bottom: 50px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 3;
+      color: rgba(255, 253, 254, 0.85);
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      color: var(--text-light);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      animation: scrollBounce 2s ease-in-out infinite;
+      gap: 12px;
     }
 
     .hero-scroll .line {
       width: 1px;
       height: 40px;
-      background: linear-gradient(180deg, var(--gold), transparent);
+      background: linear-gradient(180deg, rgba(255,253,254,0.8), transparent);
+      animation: scrollLineAnim 2s ease-in-out infinite;
     }
 
-    @keyframes scrollBounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(8px); }
+    @keyframes scrollLineAnim {
+      0%, 100% { transform: scaleY(1); transform-origin: top; }
+      50% { transform: scaleY(0.3); transform-origin: top; }
     }
 
     /* ===== COUNTDOWN ===== */
@@ -654,6 +639,85 @@
       margin: 10px 0 60px;
     }
 
+    .story-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 720px;
+      margin: 0 auto 50px;
+    }
+
+    .story-pair.single {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+    }
+
+    .story-pair.single .story-pair-img {
+      aspect-ratio: auto;
+      max-height: 600px;
+    }
+
+    .story-pair.single .story-pair-img img {
+      object-fit: contain;
+      background: var(--ivory-warm);
+    }
+
+    .story-pair-img {
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(196, 142, 150, 0.18);
+    }
+
+    .story-pair-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .story-pair-img:hover img { transform: scale(1.04); }
+
+    .story-pair-img::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .story-tagline {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .story-year-big {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 3vw, 30px);
+      color: var(--gold-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .story-line {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 700px) {
+      .story-pair { gap: 12px; }
+      .story-year-big { font-size: 20px; }
+      .story-line { font-size: 17px; }
+    }
+
     /* ===== QUOTE BREAK ===== */
     .quote-break {
       padding: 100px 20px;
@@ -833,6 +897,80 @@
       .location-wrap { margin-top: 50px; }
     }
 
+    /* ===== GENTLE NOTE ===== */
+    .gentle-note-section {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--blush), var(--lavender), var(--mint));
+      text-align: center;
+    }
+
+    .gentle-note-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(255, 251, 252, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 60px 50px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 169, 176, 0.25);
+      box-shadow: 0 30px 80px rgba(196, 142, 150, 0.18);
+      position: relative;
+    }
+
+    .gentle-note-card::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(212, 169, 176, 0.2);
+      pointer-events: none;
+      border-radius: 3px;
+    }
+
+    .gentle-note-label {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
+    }
+
+    .gentle-note-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 4vw, 34px);
+      color: var(--text-dark);
+      margin-bottom: 22px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .gentle-note-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold-dark);
+      margin: 0 auto 24px;
+    }
+
+    .gentle-note-text {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-medium);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .gentle-note-emphasis {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 32px;
+      color: var(--gold-dark);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .gentle-note-card { padding: 44px 28px; }
+      .gentle-note-emphasis { font-size: 26px; }
+    }
+
     /* ===== SCHEDULE ===== */
     .schedule-section {
       background: var(--ivory);
@@ -886,6 +1024,113 @@
       font-size: 13px;
       color: var(--text-light);
       font-style: italic;
+    }
+
+    /* ===== DRESS CODE ===== */
+    .dresscode-section {
+      padding: 110px 24px;
+      background: linear-gradient(180deg, var(--ivory), var(--sand-light));
+      text-align: center;
+    }
+
+    .dresscode-section .section-header { margin-bottom: 50px; }
+
+    .dresscode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .dresscode-card {
+      background: white;
+      border-radius: 12px;
+      padding: 40px 30px;
+      border: 1px solid rgba(212, 169, 176, 0.18);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .dresscode-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--dusty-rose));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 18px;
+      color: white;
+    }
+
+    .dresscode-card.women .dresscode-icon {
+      background: linear-gradient(135deg, #FF4D8B, #FFB3CC);
+    }
+
+    .dresscode-card.men .dresscode-icon {
+      background: linear-gradient(135deg, #966548, #BF9675);
+    }
+
+    .dresscode-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .dresscode-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 36px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .dresscode-desc {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-medium);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 280px;
+      margin: 0 auto;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .swatch {
+      flex: 1;
+      height: 56px;
+      transition: transform 0.3s;
+    }
+
+    .swatch:hover { transform: translateY(-4px); }
+
+    .dresscode-note {
+      max-width: 600px;
+      margin: 40px auto 0;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 700px) {
+      .dresscode-grid { grid-template-columns: 1fr; gap: 24px; }
+      .dresscode-card { padding: 32px 24px; }
+      .dresscode-title { font-size: 30px; }
     }
 
     /* ===== ENTOURAGE ===== */
@@ -960,6 +1205,34 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px 40px;
+    }
+
+    .entourage-sponsors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .entourage-sponsors-grid .entourage-name {
+      font-size: 15px;
+    }
+
+    .entourage-name .amp {
+      color: var(--gold-dark);
+      font-family: 'Pinyon Script', cursive;
+      font-style: italic;
+      margin: 0 4px;
+    }
+
+    @media (max-width: 700px) {
+      .entourage-sponsors-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .entourage-sponsors-grid .entourage-name { font-size: 14px; }
     }
 
     .entourage-divider {
@@ -1565,19 +1838,20 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
       .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
       }
 
-      .hero-image { height: 50vh; }
-
-      .hero-image::after {
-        background: linear-gradient(180deg, transparent 60%, var(--ivory) 100%);
-      }
+      .hero-frame { inset: 16px; }
+      .hero-names { font-size: clamp(54px, 14vw, 100px); }
+      .hero-tag { font-size: 10px; letter-spacing: 5px; margin-bottom: 28px; }
+      .hero-meta { gap: 14px; margin-top: 34px; }
+      .hero-meta-item { font-size: 10px; letter-spacing: 3px; }
+      .hero-scroll { bottom: 30px; font-size: 8px; }
+      .hero-scroll .line { height: 30px; }
 
       .hero-content {
-        padding: 40px 30px 80px;
-        align-items: center;
+        padding: 40px 24px;
         text-align: center;
       }
 
@@ -1632,6 +1906,11 @@
 
     @media (max-width: 480px) {
       .hero-content { padding: 30px 20px 60px; }
+      .hero-frame { inset: 10px; }
+      .hero-tag { font-size: 9px; letter-spacing: 4px; }
+      .hero-meta { flex-direction: column; gap: 10px; margin-top: 26px; }
+      .hero-meta .dot { display: none; }
+      .hero-names { font-size: clamp(48px, 16vw, 80px); }
       .section { padding: 80px 16px; }
       .countdown-item { padding: 0 14px; }
       .gallery-mosaic { grid-template-columns: 1fr; }
@@ -1663,7 +1942,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#story">Story</a></li>
       <li><a href="#details">Details</a></li>
-      <li><a href="#schedule">Schedule</a></li>
       <li><a href="#entourage">Entourage</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#rsvp">RSVP</a></li>
@@ -1675,19 +1953,22 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="hero-image">
-      <img src="images/25dfbeef-508a-49b2-ac80-9a09495322b4.jpg" alt="Nikki and Don">
+    <div class="hero-bg">
+      <img src="images/cover.jpg" alt="Nikki and Don">
     </div>
+    <div class="hero-frame"></div>
     <div class="hero-content">
       <p class="hero-tag fade-in">Together With Their Families</p>
       <h1 class="hero-names fade-in delay-1">
         Nikki
-        <span class="amp">&</span>
+        <span class="hero-amp">&amp;</span>
         Don
       </h1>
-      <div class="hero-line fade-in delay-2"></div>
-      <p class="hero-date fade-in delay-2">June 20, 2026</p>
-      <p class="hero-venue fade-in delay-3">Urdaneta Cultural Center, Pangasinan</p>
+      <div class="hero-meta fade-in delay-2">
+        <span class="hero-meta-item">June 20, 2026</span>
+        <span class="dot"></span>
+        <span class="hero-meta-item">Urdaneta, Pangasinan</span>
+      </div>
     </div>
     <div class="hero-scroll">
       <span>Scroll</span>
@@ -1722,68 +2003,21 @@
   <section class="story-section" id="story">
     <div class="section">
       <div class="section-header">
-        <span class="section-tag fade-in">Our Journey</span>
-        <h2 class="section-title fade-in">Our Love Story</h2>
+        <span class="section-tag fade-in">Our Story</span>
+        <h2 class="section-title fade-in">From High School Sweethearts<br>to Forever</h2>
         <div class="section-line fade-in"></div>
       </div>
 
-      <!-- Block 1: How it started -->
-      <div class="story-block fade-in">
-        <div class="story-images">
-          <div class="story-img featured" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4124.JPG" alt="Our Story">
-          </div>
-          <div class="story-img" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4125.JPG" alt="Our Story">
-          </div>
-          <div class="story-img" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4126.JPG" alt="Our Story">
-          </div>
-        </div>
-        <div class="story-text">
-          <p class="story-year">2011 &mdash; Where It All Began</p>
-          <h3 class="story-heading">High School Sweethearts</h3>
-          <p class="story-desc">It all started in 2011, during their 3rd year of high school. What began as stolen glances across the classroom and shy smiles in the hallway quickly became something neither of them could ignore. From that moment on, they were inseparable.</p>
+      <div class="story-pair single fade-in">
+        <div class="story-pair-img" onclick="openLightbox(this)">
+          <img src="images/old.PNG" alt="Nikki and Don">
         </div>
       </div>
 
-      <p class="story-highlight fade-in">From high school sweethearts to forever</p>
-
-      <!-- Block 2: Growing together -->
-      <div class="story-block reverse fade-in">
-        <div class="story-images">
-          <div class="story-img" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4128.JPG" alt="Our Story">
-          </div>
-          <div class="story-img" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4130.JPG" alt="Our Story">
-          </div>
-          <div class="story-img featured" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4132.JPG" alt="Our Story">
-          </div>
-        </div>
-        <div class="story-text">
-          <p class="story-year">Through The Years</p>
-          <h3 class="story-heading">Growing Side by Side</h3>
-          <p class="story-desc">Through the years, they grew together &mdash; navigating the ups and downs of school, the excitement of college, and the challenges of building their lives as one. What started as young love only grew deeper and stronger with every passing year.</p>
-        </div>
-      </div>
-
-      <!-- Block 3: The engagement -->
-      <div class="story-block fade-in">
-        <div class="story-images">
-          <div class="story-img" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4136.JPG" alt="Our Story">
-          </div>
-          <div class="story-img" onclick="openLightbox(this)">
-            <img src="images/ourstory/IMG_4138.JPG" alt="Our Story">
-          </div>
-        </div>
-        <div class="story-text">
-          <p class="story-year">2026 &mdash; Forever Starts</p>
-          <h3 class="story-heading">She Said Yes</h3>
-          <p class="story-desc">After more than a decade of love, laughter, and countless memories, Don got down on one knee &mdash; and Nikki said yes. Now, surrounded by family and friends, they are ready to say "I do" and begin the greatest adventure of their lives together.</p>
-        </div>
+      <div class="story-tagline fade-in">
+        <p class="story-year-big">2011 &mdash; Where It All Began</p>
+        <p class="story-line">Together for 14 years.</p>
+        <p class="story-line">Now officially tying the knot.</p>
       </div>
     </div>
   </section>
@@ -1807,8 +2041,8 @@
         <div class="detail-card fade-in">
           <div class="detail-icon">&#128205;</div>
           <p class="detail-label">Venue</p>
-          <h3 class="detail-value">Urdaneta Cultural Center</h3>
-          <p class="detail-sub">Balikbayan Hall, Urdaneta City, Pangasinan</p>
+          <h3 class="detail-value">Balikbayan Hall</h3>
+          <p class="detail-sub">3rd Floor, Urdaneta City Cultural and Sports Complex</p>
         </div>
         <div class="detail-card fade-in delay-1">
           <div class="detail-icon">&#128197;</div>
@@ -1819,20 +2053,20 @@
         <div class="detail-card fade-in delay-2">
           <div class="detail-icon">&#9962;</div>
           <p class="detail-label">Ceremony</p>
-          <h3 class="detail-value">2:00 PM</h3>
+          <h3 class="detail-value">2:30 PM</h3>
           <p class="detail-sub">Exchange of sacred vows</p>
         </div>
         <div class="detail-card fade-in delay-3">
           <div class="detail-icon">&#127863;</div>
           <p class="detail-label">Reception</p>
-          <h3 class="detail-value">5:00 PM</h3>
+          <h3 class="detail-value">4:00 PM</h3>
           <p class="detail-sub">Dinner, toasts & celebration</p>
         </div>
       </div>
 
       <div class="location-wrap fade-in">
         <p class="location-label">Find Us Here</p>
-        <p class="location-address">Urdaneta Cultural Center &mdash; Balikbayan Hall<br>Urdaneta City, Pangasinan, Philippines</p>
+        <p class="location-address">Balikbayan Hall, 3rd Floor<br>Urdaneta City Cultural and Sports Complex<br>Urdaneta City, Pangasinan, Philippines</p>
         <div class="map-embed">
           <iframe
             src="https://www.google.com/maps?q=Urdaneta+Cultural+Center+Urdaneta+City+Pangasinan&output=embed"
@@ -1843,60 +2077,6 @@
         <a href="https://www.google.com/maps/search/?api=1&query=Urdaneta+Cultural+Center+Urdaneta+City+Pangasinan" target="_blank" rel="noopener" class="map-link">
           &#128205; Open in Google Maps
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCHEDULE -->
-  <section class="schedule-section" id="schedule">
-    <div class="section">
-      <div class="section-header">
-        <span class="section-tag fade-in">The Day</span>
-        <h2 class="section-title fade-in">Event Schedule</h2>
-        <div class="section-line fade-in"></div>
-      </div>
-
-      <div class="schedule-list">
-        <div class="schedule-item fade-in">
-          <span class="schedule-time">1:30 PM</span>
-          <div class="schedule-dot"></div>
-          <div class="schedule-info">
-            <h4>Guest Arrival</h4>
-            <p>Welcome and registration</p>
-          </div>
-        </div>
-        <div class="schedule-item fade-in">
-          <span class="schedule-time">2:00 PM</span>
-          <div class="schedule-dot"></div>
-          <div class="schedule-info">
-            <h4>The Ceremony</h4>
-            <p>Exchange of vows</p>
-          </div>
-        </div>
-        <div class="schedule-item fade-in">
-          <span class="schedule-time">3:30 PM</span>
-          <div class="schedule-dot"></div>
-          <div class="schedule-info">
-            <h4>Photo Session</h4>
-            <p>Group and couple photos</p>
-          </div>
-        </div>
-        <div class="schedule-item fade-in">
-          <span class="schedule-time">4:00 PM</span>
-          <div class="schedule-dot"></div>
-          <div class="schedule-info">
-            <h4>Cocktail Hour</h4>
-            <p>Refreshments and mingling</p>
-          </div>
-        </div>
-        <div class="schedule-item fade-in">
-          <span class="schedule-time">5:00 PM</span>
-          <div class="schedule-dot"></div>
-          <div class="schedule-info">
-            <h4>Reception & Dinner</h4>
-            <p>Dinner, toasts, and dancing</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -1912,14 +2092,16 @@
 
       <div class="entourage-columns fade-in">
         <div class="entourage-col">
-          <p class="entourage-col-title">Bride's Parents</p>
+          <p class="entourage-col-title">Parents of the Bride</p>
           <p class="entourage-col-sub">with love and blessings</p>
-          <p class="entourage-name">Mr. & Mrs. [Bride's Parents]</p>
+          <p class="entourage-name">Marcelino Fernandez Jr.</p>
+          <p class="entourage-name">Lolita Siababa</p>
         </div>
         <div class="entourage-col">
-          <p class="entourage-col-title">Groom's Parents</p>
+          <p class="entourage-col-title">Parents of the Groom</p>
           <p class="entourage-col-sub">with love and blessings</p>
-          <p class="entourage-name">Mr. & Mrs. [Groom's Parents]</p>
+          <p class="entourage-name">Zenaida Reyes</p>
+          <p class="entourage-name">Fernando Reyes &dagger;</p>
         </div>
       </div>
 
@@ -1928,11 +2110,26 @@
       <div class="entourage-full fade-in">
         <div class="entourage-group">
           <p class="entourage-group-title">Principal Sponsors</p>
-          <div class="entourage-group-names">
-            <p class="entourage-name">Mr. & Mrs. [Sponsor 1]</p>
-            <p class="entourage-name">Mr. & Mrs. [Sponsor 2]</p>
-            <p class="entourage-name">Mr. & Mrs. [Sponsor 3]</p>
-            <p class="entourage-name">Mr. & Mrs. [Sponsor 4]</p>
+          <p class="entourage-col-sub">Ninongs &amp; Ninangs</p>
+          <div class="entourage-sponsors-grid">
+            <p class="entourage-name">Rev. James Canutab <span class="amp">&amp;</span> Ptra. Elsalyn Canutab</p>
+            <p class="entourage-name">Engr. Wenceslao Tamayo <span class="amp">&amp;</span> Dra. Lilian P. Tamayo</p>
+            <p class="entourage-name">Mr. Cesar Galima <span class="amp">&amp;</span> Ms. Rebecca Aquino</p>
+            <p class="entourage-name">Mr. Marceliano Pacis Jr. <span class="amp">&amp;</span> Ms. Remedies T. Suratos</p>
+            <p class="entourage-name">Mr. Kelly Wade <span class="amp">&amp;</span> Dra. Emma Wade</p>
+            <p class="entourage-name">Dr. Rommel Galzote <span class="amp">&amp;</span> Mrs. Fe Galzote</p>
+            <p class="entourage-name">Mr. Alfredo Racoma Jr. <span class="amp">&amp;</span> Mrs. Margielyn Kobes</p>
+            <p class="entourage-name">Mr. Jake Oliveros <span class="amp">&amp;</span> Mrs. Roselyn Fontanilla</p>
+            <p class="entourage-name">Mr. Dindo Antonio <span class="amp">&amp;</span> Mrs. Emerlyn Basa</p>
+            <p class="entourage-name">Mr. Vicente Battad <span class="amp">&amp;</span> Mrs. Vilma Battad</p>
+            <p class="entourage-name">Bp. Rolando Palo <span class="amp">&amp;</span> Ptra. Tess Palo</p>
+            <p class="entourage-name">Rev. Lynnjoe Solmerin <span class="amp">&amp;</span> Mrs. Rebecca Solmerin</p>
+            <p class="entourage-name">Bp. Phillip Pataguan <span class="amp">&amp;</span> Mrs. Elenita Basa</p>
+            <p class="entourage-name">Dr. Raymond Tuvera <span class="amp">&amp;</span> Mrs. Dory Isla</p>
+            <p class="entourage-name">Ptr. Emil Esteban <span class="amp">&amp;</span> Ptra. Remy Esteban</p>
+            <p class="entourage-name">Mr. Ronald Catoto <span class="amp">&amp;</span> Mrs. La Vern Catoto</p>
+            <p class="entourage-name">Mr. Jerry Barsales <span class="amp">&amp;</span> Mrs. Cynthia Barsales</p>
+            <p class="entourage-name">Ptr. David Tolbert <span class="amp">&amp;</span> Mrs. Judy Tolbert</p>
           </div>
         </div>
       </div>
@@ -1941,29 +2138,27 @@
 
       <div class="entourage-columns fade-in">
         <div class="entourage-col">
-          <p class="entourage-col-title">Best Man</p>
-          <p class="entourage-name">[Best Man]</p>
+          <p class="entourage-col-title">Maid of Honor</p>
+          <p class="entourage-name">Diana Rose Dela Cruz</p>
         </div>
         <div class="entourage-col">
-          <p class="entourage-col-title">Maid of Honor</p>
-          <p class="entourage-name">[Maid of Honor]</p>
+          <p class="entourage-col-title">Best Man</p>
+          <p class="entourage-name">Neil Christian Butalon</p>
         </div>
       </div>
 
       <div class="entourage-divider"></div>
 
-      <div class="entourage-columns fade-in">
-        <div class="entourage-col">
-          <p class="entourage-col-title">Groomsmen</p>
-          <p class="entourage-name">[Groomsman 1]</p>
-          <p class="entourage-name">[Groomsman 2]</p>
-          <p class="entourage-name">[Groomsman 3]</p>
-        </div>
-        <div class="entourage-col">
-          <p class="entourage-col-title">Bridesmaids</p>
-          <p class="entourage-name">[Bridesmaid 1]</p>
-          <p class="entourage-name">[Bridesmaid 2]</p>
-          <p class="entourage-name">[Bridesmaid 3]</p>
+      <div class="entourage-full fade-in">
+        <div class="entourage-group">
+          <p class="entourage-group-title">Bridesmaids &amp; Groomsmen</p>
+          <div class="entourage-group-names">
+            <p class="entourage-name">Alejon Dela Cruz &amp; Ma. Rhea Aquino</p>
+            <p class="entourage-name">Jao Asuncion &amp; Faith Licup</p>
+            <p class="entourage-name">Emmanuel Bautista &amp; Grace Ann Alfeche</p>
+            <p class="entourage-name">Clark Aquino &amp; Prayed Joy Cadiz</p>
+            <p class="entourage-name">Ryhenn Castro &amp; Paula Mae Rubang</p>
+          </div>
         </div>
       </div>
 
@@ -1972,10 +2167,11 @@
       <div class="entourage-full fade-in">
         <div class="entourage-group">
           <p class="entourage-group-title">Secondary Sponsors</p>
+          <p class="entourage-col-sub">Candle, Veil &amp; Cord</p>
           <div class="entourage-group-names">
-            <p class="entourage-name">[Sponsor Name] & [Sponsor Name]</p>
-            <p class="entourage-name">[Sponsor Name] & [Sponsor Name]</p>
-            <p class="entourage-name">[Sponsor Name] & [Sponsor Name]</p>
+            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">CANDLE</strong> &mdash; Jonathan Luke Mallari &amp; Mercy Anne Acosta</p>
+            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">VEIL</strong> &mdash; Lance Daniel Sico &amp; Jirah Denille Reyes</p>
+            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">CORD</strong> &mdash; Marc Ian Japhet Fernandez &amp; Wella Kathleen Brunio</p>
           </div>
         </div>
       </div>
@@ -1984,15 +2180,69 @@
 
       <div class="entourage-full fade-in">
         <div class="entourage-group">
-          <p class="entourage-group-title">Little Ones</p>
+          <p class="entourage-group-title">Bearers</p>
+          <p class="entourage-col-sub">Coin, Ring &amp; Bible</p>
           <div class="entourage-group-names">
-            <p class="entourage-name">[Ring Bearer]</p>
-            <p class="entourage-name">[Coin Bearer]</p>
-            <p class="entourage-name">[Flower Girl 1]</p>
-            <p class="entourage-name">[Flower Girl 2]</p>
+            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">COIN BEARERS</strong> &mdash; John Paul Pasana &amp; Romelene Sanchez</p>
+            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">RING BEARER</strong> &mdash; Christian Mikee Fernandez</p>
+            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">BIBLE BEARER</strong> &mdash; LG Canutab</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- GENTLE NOTE -->
+  <section class="gentle-note-section">
+    <div class="gentle-note-card fade-in">
+      <p class="gentle-note-label">Gentle Note</p>
+      <h3 class="gentle-note-title">Invited Guests Only</h3>
+      <div class="gentle-note-divider"></div>
+      <p class="gentle-note-text">With love and respect, we kindly ask that this invitation be honored for invited guests only.</p>
+      <p class="gentle-note-emphasis">No plus ones, please.</p>
+    </div>
+  </section>
+
+  <!-- DRESS CODE -->
+  <section class="dresscode-section" id="dresscode">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag fade-in">Attire</span>
+        <h2 class="section-title fade-in">Dress Code</h2>
+        <div class="section-line fade-in"></div>
+      </div>
+
+      <div class="dresscode-grid">
+        <div class="dresscode-card women fade-in">
+          <div class="dresscode-icon">&#9792;</div>
+          <p class="dresscode-label">Ladies</p>
+          <h3 class="dresscode-title">For The Women</h3>
+          <p class="dresscode-desc">Any shade of pink &mdash; from soft blush to vibrant rose, we'd love to see you in pink.</p>
+          <div class="swatches">
+            <div class="swatch" style="background:#FF4D8B;" title="Hot Pink"></div>
+            <div class="swatch" style="background:#FF7BA1;" title="Rose"></div>
+            <div class="swatch" style="background:#FFAFC4;" title="Pink"></div>
+            <div class="swatch" style="background:#FFC4D8;" title="Light Pink"></div>
+            <div class="swatch" style="background:#FFE0EA;" title="Blush"></div>
+          </div>
+        </div>
+
+        <div class="dresscode-card men fade-in delay-1">
+          <div class="dresscode-icon">&#9794;</div>
+          <p class="dresscode-label">Gentlemen</p>
+          <h3 class="dresscode-title">For The Men</h3>
+          <p class="dresscode-desc">Nude or brown tones &mdash; from raw umber to desert sand, blend in with our earthy palette.</p>
+          <div class="swatches">
+            <div class="swatch" style="background:#966548;" title="Raw Umber"></div>
+            <div class="swatch" style="background:#BF9675;" title="Lion"></div>
+            <div class="swatch" style="background:#E7C6A2;" title="Desert Sand"></div>
+            <div class="swatch" style="background:#D3B392;" title="Tan"></div>
+            <div class="swatch" style="background:#BFA081;" title="Khaki"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="dresscode-note fade-in">Kindly avoid wearing all-white or all-black outfits. Thank you for honoring our color theme!</p>
     </div>
   </section>
 
@@ -2007,31 +2257,31 @@
 
       <div class="gallery-mosaic">
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/25dfbeef-508a-49b2-ac80-9a09495322b4.jpg" alt="Gallery 1">
+          <img src="images/Copy of jtf73.jpg" alt="Gallery 1">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/53d72540-7ce6-4526-ae9e-230ee96a5edc.jpg" alt="Gallery 2">
+          <img src="images/Copy of jtf79.jpg" alt="Gallery 2">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/5441afe5-9625-40fd-b552-79daf54ee25d.jpg" alt="Gallery 3">
+          <img src="images/Copy of jtf92.jpg" alt="Gallery 3">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/74d8fde1-5bee-4bd8-b3a6-748a284c1f07.jpg" alt="Gallery 4">
+          <img src="images/Copy of jtf97.jpg" alt="Gallery 4">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/IMG_20260301_152336085.jpg" alt="Gallery 5">
+          <img src="images/Copy of jtf123.jpg" alt="Gallery 5">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/cfdc44b5-fdf4-475d-adde-7590c7160032.jpg" alt="Gallery 6">
+          <img src="images/Copy of jtf153.jpg" alt="Gallery 6">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/f43d9bc1-c6ae-4c97-b0b2-c81fb5f5d832.jpg" alt="Gallery 7">
+          <img src="images/Copy of jtf173.jpg" alt="Gallery 7">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/fde49c1b-7b48-4675-bcdd-0593c8b2574d.jpg" alt="Gallery 8">
+          <img src="images/Copy of jtf203.jpg" alt="Gallery 8">
         </div>
         <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/25dfbeef-508a-49b2-ac80-9a09495322b4.jpg" alt="Gallery 9">
+          <img src="images/cover.jpg" alt="Gallery 9">
         </div>
       </div>
     </div>
@@ -2041,13 +2291,6 @@
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img src="" alt="Lightbox image" id="lightboxImg">
   </div>
-
-  <!-- HASHTAG -->
-  <section class="hashtag-section">
-    <span class="section-tag fade-in" style="margin-bottom: 10px;">Share Your Photos</span>
-    <h2 class="hashtag fade-in">#NikkiAndDonForever</h2>
-    <p class="hashtag-desc fade-in">Tag your photos so we can relive every beautiful moment with you.</p>
-  </section>
 
   <!-- FAQ -->
   <section class="faq-section" id="faq">
@@ -2429,11 +2672,11 @@
       ytPlayerObj = new YT.Player('ytPlayer', {
         height: '200',
         width: '200',
-        videoId: '0gmK98Rs9YM',
+        videoId: 'BrE9SOqhBEM',
         playerVars: {
           autoplay: 0,
           loop: 1,
-          playlist: '0gmK98Rs9YM',
+          playlist: 'BrE9SOqhBEM',
           controls: 0
         },
         events: {

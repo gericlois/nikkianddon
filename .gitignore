@@ -14,3 +14,6 @@ Thumbs.db
 # Environment files
 .env
 .env.local
+
+# Claude Code local config
+.claude/

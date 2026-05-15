@@ -945,6 +945,29 @@
     margin: 50px auto;
   }
 
+  .entourage-sponsors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 50px;
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .entourage-sponsors-grid .entourage-names {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 4px 0;
+  }
+
+  @media (max-width: 700px) {
+    .entourage-sponsors-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .entourage-sponsors-grid .entourage-names { font-size: 14px; }
+  }
+
   .entourage-parents {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2156,7 +2179,7 @@
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-bg">
-    <img src="images/fde49c1b-7b48-4675-bcdd-0593c8b2574d.jpg" alt="Nikki and Don">
+    <img src="images/cover.jpg" alt="Nikki and Don">
   </div>
   <div class="hero-frame"></div>
   <div class="hero-content">
@@ -2284,7 +2307,7 @@
 
 <!-- FULL IMAGE 2 -->
 <div class="full-image">
-  <img src="images/53d72540-7ce6-4526-ae9e-230ee96a5edc.jpg" alt="Our moment">
+  <img src="images/Copy of jtf123.jpg" alt="Our moment">
   <p class="full-image-caption">With love, always</p>
 </div>
 
@@ -2322,6 +2345,33 @@
 
   <div class="entourage-mini-divider"></div>
 
+  <div class="entourage-group fade-in">
+    <p class="entourage-group-label">Principal Sponsors</p>
+    <h3 class="entourage-group-title">Ninongs &amp; Ninangs</h3>
+    <div class="entourage-sponsors-grid">
+      <p class="entourage-names">Rev. James Canutab <span class="amp">&amp;</span> Ptra. Elsalyn Canutab</p>
+      <p class="entourage-names">Engr. Wenceslao Tamayo <span class="amp">&amp;</span> Dra. Lilian P. Tamayo</p>
+      <p class="entourage-names">Mr. Cesar Galima <span class="amp">&amp;</span> Ms. Rebecca Aquino</p>
+      <p class="entourage-names">Mr. Marceliano Pacis Jr. <span class="amp">&amp;</span> Ms. Remedies T. Suratos</p>
+      <p class="entourage-names">Mr. Kelly Wade <span class="amp">&amp;</span> Dra. Emma Wade</p>
+      <p class="entourage-names">Dr. Rommel Galzote <span class="amp">&amp;</span> Mrs. Fe Galzote</p>
+      <p class="entourage-names">Mr. Alfredo Racoma Jr. <span class="amp">&amp;</span> Mrs. Margielyn Kobes</p>
+      <p class="entourage-names">Mr. Jake Oliveros <span class="amp">&amp;</span> Mrs. Roselyn Fontanilla</p>
+      <p class="entourage-names">Mr. Dindo Antonio <span class="amp">&amp;</span> Mrs. Emerlyn Basa</p>
+      <p class="entourage-names">Mr. Vicente Battad <span class="amp">&amp;</span> Mrs. Vilma Battad</p>
+      <p class="entourage-names">Bp. Rolando Palo <span class="amp">&amp;</span> Ptra. Tess Palo</p>
+      <p class="entourage-names">Rev. Lynnjoe Solmerin <span class="amp">&amp;</span> Mrs. Rebecca Solmerin</p>
+      <p class="entourage-names">Bp. Phillip Pataguan <span class="amp">&amp;</span> Mrs. Elenita Basa</p>
+      <p class="entourage-names">Dr. Raymond Tuvera <span class="amp">&amp;</span> Mrs. Dory Isla</p>
+      <p class="entourage-names">Ptr. Emil Esteban <span class="amp">&amp;</span> Ptra. Remy Esteban</p>
+      <p class="entourage-names">Mr. Ronald Catoto <span class="amp">&amp;</span> Mrs. La Vern Catoto</p>
+      <p class="entourage-names">Mr. Jerry Barsales <span class="amp">&amp;</span> Mrs. Cynthia Barsales</p>
+      <p class="entourage-names">Ptr. David Tolbert <span class="amp">&amp;</span> Mrs. Judy Tolbert</p>
+    </div>
+  </div>
+
+  <div class="entourage-mini-divider"></div>
+
   <div class="entourage-parents fade-in">
     <div>
       <p class="entourage-group-label">Maid of Honor</p>
@@ -2350,14 +2400,14 @@
 
   <div class="entourage-group fade-in">
     <p class="entourage-group-label">Secondary Sponsors</p>
-    <h3 class="entourage-group-title">Candle, Cord &amp; Veil</h3>
+    <h3 class="entourage-group-title">Candle, Veil &amp; Cord</h3>
     <p class="entourage-names">
       <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">CANDLE</em><br>
       Jonathan Luke Mallari <span class="amp">&amp;</span> Mercy Anne Acosta<br><br>
-      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">CORD</em><br>
-      Marc Ian Japhet Fernandez <span class="amp">&amp;</span> Wella Kathleen Brunio<br><br>
       <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">VEIL</em><br>
-      Lance Daniel Sico <span class="amp">&amp;</span> Jirah Denille Reyes
+      Lance Daniel Sico <span class="amp">&amp;</span> Jirah Denille Reyes<br><br>
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">CORD</em><br>
+      Marc Ian Japhet Fernandez <span class="amp">&amp;</span> Wella Kathleen Brunio
     </p>
   </div>
 
@@ -2365,12 +2415,12 @@
 
   <div class="entourage-group fade-in">
     <h3 class="entourage-group-title">Bearers</h3>
-    <p class="entourage-group-sub">Ring, Coin &amp; Bible</p>
+    <p class="entourage-group-sub">Coin, Ring &amp; Bible</p>
     <p class="entourage-names">
-      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">RING BEARER</em><br>
-      Christian Mikee Fernandez<br><br>
       <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">COIN BEARERS</em><br>
       John Paul Pasana <span class="amp">&amp;</span> Romelene Sanchez<br><br>
+      <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">RING BEARER</em><br>
+      Christian Mikee Fernandez<br><br>
       <em style="font-style:normal;color:var(--rust);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;">BIBLE BEARER</em><br>
       LG Canutab
     </p>
@@ -2389,14 +2439,14 @@
 
   <div class="gallery-slideshow fade-in">
     <div class="gallery-stage" id="galleryStage">
-      <div class="gallery-slide active" onclick="openLightbox(this)"><img src="images/25dfbeef-508a-49b2-ac80-9a09495322b4.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/53d72540-7ce6-4526-ae9e-230ee96a5edc.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/5441afe5-9625-40fd-b552-79daf54ee25d.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/74d8fde1-5bee-4bd8-b3a6-748a284c1f07.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/IMG_20260301_152336085.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/cfdc44b5-fdf4-475d-adde-7590c7160032.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/f43d9bc1-c6ae-4c97-b0b2-c81fb5f5d832.jpg" alt="Gallery"></div>
-      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/fde49c1b-7b48-4675-bcdd-0593c8b2574d.jpg" alt="Gallery"></div>
+      <div class="gallery-slide active" onclick="openLightbox(this)"><img src="images/Copy of jtf73.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf79.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf92.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf97.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf123.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf153.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf173.jpg" alt="Gallery"></div>
+      <div class="gallery-slide" onclick="openLightbox(this)"><img src="images/Copy of jtf203.jpg" alt="Gallery"></div>
       <button class="gallery-nav prev" onclick="event.stopPropagation(); prevGallerySlide();">&#8592;</button>
       <button class="gallery-nav next" onclick="event.stopPropagation(); nextGallerySlide();">&#8594;</button>
     </div>
@@ -2440,7 +2490,7 @@
         <span class="toggle">+</span>
       </button>
       <div class="faq-answer">
-        <p>We kindly request semi-formal or formal attire in earth tones, taupe, or muted colors. Please avoid wearing all-white or all-black outfits.</p>
+        <p>Our wedding theme is <strong>Wild Flower</strong>. We kindly request semi-formal or formal attire in soft, garden-inspired tones &mdash; think dusty rose, blush pink, sage, lavender, or pastel florals. Please avoid wearing all-white or all-black outfits.</p>
       </div>
     </div>
     <div class="faq-item fade-in">
