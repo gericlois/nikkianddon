@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nikki & Don | June 20, 2026</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&family=Pinyon+Script&family=Italiana&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&family=Pinyon+Script&family=Italiana&family=Tenor+Sans&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -43,11 +43,75 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #F5E6EA 0%, #EDD8E0 50%, #E8CED8 100%);
+      background:
+        url('bg/watercolor-floral-border-with-pastel-background.jpg') center/cover no-repeat,
+        linear-gradient(180deg, #F5E6EA 0%, #EDD8E0 50%, #E8CED8 100%);
       transition: opacity 0.8s ease;
+      overflow: hidden;
+    }
+
+    .envelope-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(245, 230, 234, 0.55) 0%, rgba(232, 206, 216, 0.35) 50%, rgba(245, 230, 234, 0.55) 100%);
+      pointer-events: none;
     }
 
     .envelope-overlay.opened { opacity: 0; pointer-events: none; }
+
+    .envelope-scene {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .envelope-header {
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    .envelope-couple {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(56px, 14vw, 92px);
+      font-weight: 400;
+      color: #785070;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.4);
+    }
+
+    .envelope-subtitle {
+      margin-top: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #4A2A48;
+    }
+
+    .envelope-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .envelope-scene { gap: 14px; padding: 20px; }
+      .envelope { width: 280px; height: 190px; }
+      .envelope-card { width: 240px; height: 150px; }
+      .envelope.open .envelope-card { transform: translateX(-50%) translateY(-100px); }
+    }
 
     .envelope {
       position: relative;
@@ -147,7 +211,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
+      padding-bottom: 24px;
       transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     }
@@ -172,15 +237,14 @@
     }
 
     .envelope-hint {
-      position: absolute;
-      bottom: -50px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: 'Josefin Sans', sans-serif;
-      font-size: 12px;
-      letter-spacing: 3px;
+      position: relative;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 5px;
       text-transform: uppercase;
-      color: var(--text-light);
+      color: #4A2A48;
+      margin-bottom: 12px;
       animation: pulse 2s ease-in-out infinite;
     }
 
@@ -356,17 +420,18 @@
 
     .hero-tag {
       font-family: 'Tenor Sans', sans-serif;
-      font-size: 11px;
+      font-size: 16px;
+      font-weight: 700;
       letter-spacing: 8px;
       text-transform: uppercase;
-      color: rgba(255, 253, 254, 0.85);
+      color: #FFFDFE;
       margin-bottom: 40px;
     }
 
     .hero-names {
-      font-family: 'Italiana', serif;
-      font-size: clamp(60px, 12vw, 180px);
-      line-height: 0.95;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(96px, 18vw, 240px);
+      line-height: 1;
       color: #FFFDFE;
       letter-spacing: 0.02em;
       font-weight: 400;
@@ -375,12 +440,12 @@
 
     .hero-amp {
       display: block;
-      font-family: 'Italiana', serif;
-      font-size: 0.35em;
+      font-family: 'Great Vibes', cursive;
+      font-size: 0.45em;
       color: var(--gold-light);
-      margin: 10px 0;
+      margin: 4px 0;
       font-weight: 400;
-      font-style: italic;
+      font-style: normal;
     }
 
     .hero-meta {
@@ -394,10 +459,11 @@
 
     .hero-meta-item {
       font-family: 'Tenor Sans', sans-serif;
-      font-size: 11px;
+      font-size: 16px;
+      font-weight: 700;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: rgba(255, 253, 254, 0.9);
+      color: #FFFDFE;
     }
 
     .hero-meta .dot {
@@ -438,7 +504,7 @@
 
     /* ===== COUNTDOWN ===== */
     .countdown-section {
-      padding: 80px 20px;
+      padding: 50px 20px;
       background: linear-gradient(135deg, var(--ivory-warm), #F5E1EC, #E8D5F0);
       text-align: center;
       position: relative;
@@ -459,7 +525,7 @@
       letter-spacing: 6px;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-bottom: 40px;
+      margin-bottom: 24px;
       position: relative;
     }
 
@@ -500,22 +566,23 @@
 
     /* ===== SECTION STYLES ===== */
     .section {
-      padding: 120px 20px;
+      padding: 70px 20px;
       max-width: 1000px;
       margin: 0 auto;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 70px;
+      margin-bottom: 40px;
     }
 
     .section-tag {
       font-family: 'Cinzel', serif;
-      font-size: 10px;
+      font-size: 18px;
+      font-weight: 700;
       letter-spacing: 5px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #AD106C;
       margin-bottom: 14px;
       display: block;
     }
@@ -523,7 +590,8 @@
     .section-title {
       font-family: 'Pinyon Script', cursive;
       font-size: clamp(36px, 5vw, 52px);
-      color: var(--charcoal);
+      font-weight: 600;
+      color: #785070;
       margin-bottom: 16px;
     }
 
@@ -543,9 +611,9 @@
     .story-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      gap: 40px;
       align-items: center;
-      margin-bottom: 80px;
+      margin-bottom: 50px;
     }
 
     .story-block.reverse { direction: rtl; }
@@ -618,9 +686,9 @@
 
     .story-heading {
       font-family: 'Cinzel', serif;
-      font-size: 24px;
-      font-weight: 500;
-      color: var(--charcoal);
+      font-size: 40px;
+      font-weight: 700;
+      color: #785070;
       margin-bottom: 16px;
     }
 
@@ -633,18 +701,19 @@
 
     .story-highlight {
       font-family: 'Pinyon Script', cursive;
-      font-size: 28px;
+      font-size: 54px;
+      font-weight: 600;
       color: var(--gold-dark);
       text-align: center;
-      margin: 10px 0 60px;
+      margin: 10px 0 36px;
     }
 
     .story-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      max-width: 720px;
-      margin: 0 auto 50px;
+      max-width: 1100px;
+      margin: 0 auto 32px;
     }
 
     .story-pair.single {
@@ -660,6 +729,14 @@
     .story-pair.single .story-pair-img img {
       object-fit: contain;
       background: var(--ivory-warm);
+    }
+
+    .story-pair:not(.single) .story-pair-img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .story-pair:not(.single) .story-pair-img img {
+      object-fit: cover;
     }
 
     .story-pair-img {
@@ -697,11 +774,11 @@
 
     .story-year-big {
       font-family: 'Cinzel', serif;
-      font-size: clamp(22px, 3vw, 30px);
+      font-size: clamp(36px, 5vw, 52px);
       color: var(--gold-dark);
       letter-spacing: 0.04em;
       margin-bottom: 20px;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .story-line {
@@ -713,14 +790,57 @@
     }
 
     @media (max-width: 700px) {
-      .story-pair { gap: 12px; }
+      .story-pair { grid-template-columns: 1fr; gap: 16px; max-width: 480px; }
       .story-year-big { font-size: 20px; }
       .story-line { font-size: 17px; }
     }
 
+    .story-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 900px;
+      margin: 48px auto 0;
+    }
+
+    .story-mosaic-item {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(196, 142, 150, 0.15);
+    }
+
+    .story-mosaic-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .story-mosaic-item:hover img { transform: scale(1.05); }
+
+    .story-mosaic-item::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @media (max-width: 700px) {
+      .story-mosaic {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 32px;
+      }
+    }
+
     /* ===== QUOTE BREAK ===== */
     .quote-break {
-      padding: 100px 20px;
+      padding: 60px 20px;
       background: linear-gradient(135deg, #D4E8DC, #E0D8F0, #F0D5DA);
       text-align: center;
       position: relative;
@@ -775,7 +895,7 @@
 
     .detail-card {
       background: white;
-      padding: 50px 36px;
+      padding: 32px 28px;
       text-align: center;
       border: 1px solid rgba(196, 163, 90, 0.15);
       transition: all 0.4s ease;
@@ -814,9 +934,9 @@
 
     .detail-value {
       font-family: 'Cinzel', serif;
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--charcoal);
+      font-size: 34px;
+      font-weight: 700;
+      color: #785070;
       margin-bottom: 8px;
     }
 
@@ -827,10 +947,20 @@
       font-style: italic;
     }
 
+    .detail-sub.address {
+      font-style: normal;
+      color: var(--charcoal);
+      font-size: 15px;
+    }
+
+    .detail-sub.address strong {
+      font-weight: 700;
+    }
+
     /* ===== LOCATION MAP ===== */
     .location-wrap {
       max-width: 900px;
-      margin: 70px auto 0;
+      margin: 40px auto 0;
       text-align: center;
     }
 
@@ -894,12 +1024,52 @@
 
     @media (max-width: 700px) {
       .map-embed { aspect-ratio: 4/3; }
-      .location-wrap { margin-top: 50px; }
+      .location-wrap { margin-top: 30px; }
+    }
+
+    /* Mobile: combine all detail cards into a single unified card */
+    @media (max-width: 600px) {
+      .details-section .section-tag {
+        font-size: 16px;
+        letter-spacing: 4px;
+        margin-bottom: 12px;
+      }
+      .details-grid {
+        gap: 0;
+        background: white;
+        border: 1px solid rgba(196, 163, 90, 0.18);
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      }
+      .detail-card {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(196, 163, 90, 0.15);
+        padding: 22px 20px;
+      }
+      .detail-card:last-child {
+        border-bottom: none;
+      }
+      .detail-card::before {
+        display: none;
+      }
+      .detail-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      .detail-icon {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+      .detail-value {
+        font-size: 26px;
+      }
     }
 
     /* ===== GENTLE NOTE ===== */
     .gentle-note-section {
-      padding: 100px 24px;
+      padding: 60px 24px;
       background: linear-gradient(135deg, var(--blush), var(--lavender), var(--mint));
       text-align: center;
     }
@@ -909,7 +1079,7 @@
       margin: 0 auto;
       background: rgba(255, 251, 252, 0.92);
       backdrop-filter: blur(10px);
-      padding: 60px 50px;
+      padding: 40px 36px;
       border-radius: 6px;
       border: 1px solid rgba(212, 169, 176, 0.25);
       box-shadow: 0 30px 80px rgba(196, 142, 150, 0.18);
@@ -936,10 +1106,10 @@
 
     .gentle-note-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(24px, 4vw, 34px);
-      color: var(--text-dark);
+      font-size: clamp(42px, 6vw, 60px);
+      color: #785070;
       margin-bottom: 22px;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: 0.04em;
     }
 
@@ -961,14 +1131,16 @@
 
     .gentle-note-emphasis {
       font-family: 'Pinyon Script', cursive;
-      font-size: 32px;
+      font-size: 54px;
+      font-weight: 600;
       color: var(--gold-dark);
-      margin-top: 10px;
+      margin-top: 18px;
+      line-height: 1.2;
     }
 
     @media (max-width: 600px) {
-      .gentle-note-card { padding: 44px 28px; }
-      .gentle-note-emphasis { font-size: 26px; }
+      .gentle-note-card { padding: 32px 24px; }
+      .gentle-note-emphasis { font-size: 42px; }
     }
 
     /* ===== SCHEDULE ===== */
@@ -985,7 +1157,7 @@
       display: flex;
       align-items: flex-start;
       gap: 30px;
-      padding: 30px 0;
+      padding: 18px 0;
       border-bottom: 1px solid rgba(196, 163, 90, 0.12);
       position: relative;
     }
@@ -1013,9 +1185,9 @@
 
     .schedule-info h4 {
       font-family: 'Cinzel', serif;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--charcoal);
+      font-size: 28px;
+      font-weight: 700;
+      color: #785070;
       margin-bottom: 4px;
     }
 
@@ -1028,12 +1200,41 @@
 
     /* ===== DRESS CODE ===== */
     .dresscode-section {
-      padding: 110px 24px;
+      padding: 70px 24px;
       background: linear-gradient(180deg, var(--ivory), var(--sand-light));
       text-align: center;
     }
 
-    .dresscode-section .section-header { margin-bottom: 50px; }
+    .dresscode-section .section-header { margin-bottom: 32px; }
+
+    .dresscode-intro {
+      max-width: 720px;
+      margin: 0 auto 36px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .dresscode-intro-block {
+      text-align: center;
+    }
+
+    .dresscode-intro-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #785070;
+      margin-bottom: 8px;
+    }
+
+    .dresscode-intro-text {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
 
     .dresscode-grid {
       display: grid;
@@ -1046,7 +1247,7 @@
     .dresscode-card {
       background: white;
       border-radius: 12px;
-      padding: 40px 30px;
+      padding: 28px 24px;
       border: 1px solid rgba(212, 169, 176, 0.18);
       box-shadow: 0 20px 50px rgba(0,0,0,0.05);
       position: relative;
@@ -1084,8 +1285,9 @@
 
     .dresscode-title {
       font-family: 'Pinyon Script', cursive;
-      font-size: 36px;
-      color: var(--text-dark);
+      font-size: 68px;
+      font-weight: 600;
+      color: #785070;
       margin-bottom: 16px;
     }
 
@@ -1119,7 +1321,7 @@
 
     .dresscode-note {
       max-width: 600px;
-      margin: 40px auto 0;
+      margin: 24px auto 0;
       font-family: 'Lora', serif;
       font-style: italic;
       font-size: 14px;
@@ -1128,9 +1330,9 @@
     }
 
     @media (max-width: 700px) {
-      .dresscode-grid { grid-template-columns: 1fr; gap: 24px; }
-      .dresscode-card { padding: 32px 24px; }
-      .dresscode-title { font-size: 30px; }
+      .dresscode-grid { grid-template-columns: 1fr; gap: 18px; }
+      .dresscode-card { padding: 24px 20px; }
+      .dresscode-title { font-size: 54px; }
     }
 
     /* ===== ENTOURAGE ===== */
@@ -1139,13 +1341,13 @@
       color: var(--text-dark);
     }
 
-    .entourage-section .section-title { color: var(--text-dark); }
-    .entourage-section .section-tag { color: var(--gold-dark); }
+    .entourage-section .section-title { color: #785070; }
+    .entourage-section .section-tag { color: #AD106C; }
 
     .entourage-columns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      gap: 40px;
       max-width: 800px;
       margin: 0 auto;
     }
@@ -1156,7 +1358,8 @@
 
     .entourage-col-title {
       font-family: 'Cinzel', serif;
-      font-size: 12px;
+      font-size: 22px;
+      font-weight: 700;
       letter-spacing: 4px;
       text-transform: uppercase;
       color: var(--gold);
@@ -1188,12 +1391,13 @@
     }
 
     .entourage-group {
-      margin-bottom: 50px;
+      margin-bottom: 30px;
     }
 
     .entourage-group-title {
       font-family: 'Cinzel', serif;
-      font-size: 12px;
+      font-size: 22px;
+      font-weight: 700;
       letter-spacing: 4px;
       text-transform: uppercase;
       color: var(--gold);
@@ -1217,14 +1421,82 @@
     }
 
     .entourage-sponsors-grid .entourage-name {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0 14px;
       font-size: 15px;
+    }
+
+    .entourage-sponsors-grid .ninong,
+    .entourage-group-names.paired .ninong {
+      text-align: right;
+    }
+
+    .entourage-sponsors-grid .ninang,
+    .entourage-group-names.paired .ninang {
+      text-align: left;
+    }
+
+    .entourage-group-names.paired {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .entourage-group-names.paired .entourage-name {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0 14px;
+    }
+
+    .secondary-sponsors {
+      display: grid;
+      gap: 28px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .sponsor-block {
+      text-align: center;
+    }
+
+    .sponsor-role {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .secondary-sponsors .entourage-name {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0 14px;
+      border-bottom: none;
+      padding: 0;
+    }
+
+    .secondary-sponsors .ninong { text-align: right; }
+    .secondary-sponsors .ninang { text-align: left; }
+
+    .secondary-sponsors .entourage-name.single {
+      display: block;
+      text-align: center;
     }
 
     .entourage-name .amp {
       color: var(--gold-dark);
       font-family: 'Pinyon Script', cursive;
       font-style: italic;
-      margin: 0 4px;
+      font-size: 22px;
+      line-height: 1;
     }
 
     @media (max-width: 700px) {
@@ -1239,7 +1511,7 @@
       width: 40px;
       height: 1px;
       background: rgba(196, 163, 90, 0.3);
-      margin: 40px auto;
+      margin: 24px auto;
     }
 
     /* ===== GALLERY ===== */
@@ -1247,48 +1519,105 @@
       background: var(--ivory);
     }
 
-    .gallery-mosaic {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-auto-rows: 250px;
-      gap: 8px;
-      max-width: 1100px;
+    .gallery-carousel {
+      position: relative;
+      max-width: 900px;
       margin: 0 auto;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(196, 142, 150, 0.18);
+      background: var(--ivory-warm);
     }
 
-    .gallery-mosaic .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-    .gallery-mosaic .g-item:nth-child(4) { grid-column: span 2; }
-    .gallery-mosaic .g-item:nth-child(7) { grid-column: span 2; }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
 
-    .g-item {
-      position: relative;
+    .carousel-slide {
+      flex: 0 0 100%;
+      aspect-ratio: 4/3;
       overflow: hidden;
       cursor: pointer;
+      position: relative;
     }
 
-    .g-item img {
+    .carousel-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(40%) brightness(0.95);
-      transition: all 0.5s ease;
+      display: block;
     }
 
-    .g-item:hover img {
-      filter: grayscale(0%) brightness(1);
-      transform: scale(1.05);
-    }
-
-    .g-item::after {
-      content: '';
+    .carousel-btn {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 60%, rgba(44, 44, 44, 0.3) 100%);
-      opacity: 0;
-      transition: opacity 0.4s;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--charcoal);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
     }
 
-    .g-item:hover::after { opacity: 1; }
+    .carousel-btn:hover {
+      background: white;
+      color: #785070;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .carousel-prev { left: 16px; }
+    .carousel-next { right: 16px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+      padding: 8px 14px;
+      background: rgba(0,0,0,0.28);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-dot.active {
+      background: white;
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .carousel-btn { width: 38px; height: 38px; font-size: 20px; }
+      .carousel-prev { left: 8px; }
+      .carousel-next { right: 8px; }
+      .carousel-slide { aspect-ratio: 4/5; }
+    }
 
     /* Lightbox */
     .lightbox {
@@ -1311,14 +1640,15 @@
 
     /* ===== HASHTAG ===== */
     .hashtag-section {
-      padding: 80px 20px;
+      padding: 50px 20px;
       text-align: center;
       background: var(--ivory-warm);
     }
 
     .hashtag {
       font-family: 'Pinyon Script', cursive;
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(60px, 9vw, 88px);
+      font-weight: 600;
       color: var(--sage-dark);
       margin-bottom: 12px;
     }
@@ -1350,11 +1680,11 @@
       width: 100%;
       background: none;
       border: none;
-      padding: 24px 0;
+      padding: 16px 0;
       font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--charcoal);
+      font-size: 24px;
+      font-weight: 700;
+      color: #785070;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -1379,8 +1709,8 @@
     }
 
     .faq-item.active .faq-answer {
-      max-height: 300px;
-      padding-bottom: 24px;
+      max-height: 500px;
+      padding-bottom: 16px;
     }
 
     .faq-answer p {
@@ -1388,6 +1718,10 @@
       font-size: 14px;
       color: var(--text-medium);
       line-height: 1.9;
+    }
+
+    .faq-answer p + p {
+      margin-top: 10px;
     }
 
     /* ===== WISHES ===== */
@@ -1405,7 +1739,7 @@
 
     .wish-card {
       background: white;
-      padding: 32px 28px;
+      padding: 24px 22px;
       border-left: 3px solid var(--sage-light);
       transition: all 0.3s;
     }
@@ -1449,7 +1783,7 @@
 
     .rsvp-left {
       background: linear-gradient(135deg, #E8D5F0, #F0D5DA, #D4E8DC);
-      padding: 60px 50px;
+      padding: 40px 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1470,10 +1804,11 @@
 
     .rsvp-left h2 {
       font-family: 'Pinyon Script', cursive;
-      font-size: 48px;
+      font-size: 88px;
+      font-weight: 600;
       margin-bottom: 16px;
       position: relative;
-      color: var(--text-dark);
+      color: #785070;
     }
 
     .rsvp-left p {
@@ -1491,17 +1826,17 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-top: 30px;
+      margin-top: 20px;
       font-style: normal;
     }
 
     .rsvp-right {
       background: white;
-      padding: 60px 50px;
+      padding: 40px 36px;
     }
 
     .form-group {
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
@@ -1621,8 +1956,9 @@
 
     .rsvp-success h3 {
       font-family: 'Cinzel', serif;
-      font-size: 22px;
-      color: var(--charcoal);
+      font-size: 38px;
+      font-weight: 700;
+      color: #785070;
       margin-bottom: 10px;
     }
 
@@ -1636,7 +1972,7 @@
     /* ===== FOOTER ===== */
     .footer {
       text-align: center;
-      padding: 80px 20px;
+      padding: 50px 20px;
       background: linear-gradient(180deg, #F0E0F2, #E8D8F0, #E0D0E8);
       position: relative;
     }
@@ -1654,8 +1990,9 @@
 
     .footer-names {
       font-family: 'Pinyon Script', cursive;
-      font-size: 42px;
-      color: var(--text-dark);
+      font-size: 80px;
+      font-weight: 600;
+      color: #785070;
       margin-bottom: 10px;
       margin-top: 20px;
     }
@@ -1671,7 +2008,7 @@
       font-family: 'Lora', serif;
       font-size: 12px;
       color: var(--text-light);
-      margin-top: 40px;
+      margin-top: 24px;
       font-style: italic;
     }
 
@@ -1741,6 +2078,7 @@
     }
 
     .music-btn {
+      position: relative;
       width: 48px;
       height: 48px;
       border-radius: 50%;
@@ -1760,6 +2098,98 @@
     .music-btn:hover { transform: scale(1.1); }
 
     .music-btn.playing .music-icon { animation: spin 2s linear infinite; }
+
+    .music-hint {
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      border: 1px solid var(--gold-light);
+      pointer-events: none;
+      animation: hintPulse 2s ease-in-out infinite;
+    }
+
+    .music-hint::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      border-right: 1px solid var(--gold-light);
+      border-top: 1px solid var(--gold-light);
+    }
+
+    .music-btn.playing .music-hint { display: none; }
+
+    .music-subtitle {
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border: 1px solid var(--gold-light);
+      pointer-events: none;
+      display: none;
+    }
+
+    .music-btn.playing .music-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .music-subtitle::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 0 rgba(139, 159, 130, 0.55);
+      animation: nowPlayingPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes nowPlayingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 159, 130, 0.55); }
+      50%      { box-shadow: 0 0 0 6px rgba(139, 159, 130, 0); }
+    }
+
+    @media (max-width: 600px) {
+      .music-subtitle { font-size: 8px; padding: 4px 9px; letter-spacing: 1.5px; }
+    }
+
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.85; transform: translateY(-50%) translateX(0); }
+      50%      { opacity: 1;    transform: translateY(-50%) translateX(-4px); }
+    }
+
+    @media (max-width: 600px) {
+      .music-hint { font-size: 9px; padding: 6px 10px; letter-spacing: 1px; }
+    }
 
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
@@ -1840,44 +2270,36 @@
       .hero {
         min-height: 100vh;
         min-height: 100svh;
+        align-items: flex-start;
       }
 
       .hero-frame { inset: 16px; }
-      .hero-names { font-size: clamp(54px, 14vw, 100px); }
-      .hero-tag { font-size: 10px; letter-spacing: 5px; margin-bottom: 28px; }
-      .hero-meta { gap: 14px; margin-top: 34px; }
-      .hero-meta-item { font-size: 10px; letter-spacing: 3px; }
+      .hero-names { font-size: clamp(88px, 20vw, 150px); }
+      .hero-tag { font-size: 14px; letter-spacing: 5px; margin-bottom: 20px; }
+      .hero-meta { gap: 14px; margin-top: 24px; }
+      .hero-meta-item { font-size: 14px; letter-spacing: 3px; }
       .hero-scroll { bottom: 30px; font-size: 8px; }
       .hero-scroll .line { height: 30px; }
 
       .hero-content {
-        padding: 40px 24px;
+        padding: 130px 24px 40px;
         text-align: center;
       }
 
       .story-block,
       .story-block.reverse {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 20px;
         direction: ltr;
       }
 
       .details-grid { grid-template-columns: 1fr; }
 
-      .entourage-columns { grid-template-columns: 1fr; gap: 40px; }
-
-      .gallery-mosaic {
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 200px;
-      }
-
-      .gallery-mosaic .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
-      .gallery-mosaic .g-item:nth-child(4) { grid-column: span 1; }
-      .gallery-mosaic .g-item:nth-child(7) { grid-column: span 2; }
+      .entourage-columns { grid-template-columns: 1fr; gap: 24px; }
 
       .rsvp-container { grid-template-columns: 1fr; }
-      .rsvp-left { padding: 40px 30px; }
-      .rsvp-right { padding: 40px 30px; }
+      .rsvp-left { padding: 28px 22px; }
+      .rsvp-right { padding: 28px 22px; }
     }
 
     @media (max-width: 768px) {
@@ -1905,18 +2327,14 @@
     }
 
     @media (max-width: 480px) {
-      .hero-content { padding: 30px 20px 60px; }
+      .hero-content { padding: 110px 20px 40px; }
       .hero-frame { inset: 10px; }
-      .hero-tag { font-size: 9px; letter-spacing: 4px; }
-      .hero-meta { flex-direction: column; gap: 10px; margin-top: 26px; }
+      .hero-tag { font-size: 12px; letter-spacing: 4px; }
+      .hero-meta { flex-direction: column; gap: 10px; margin-top: 20px; }
       .hero-meta .dot { display: none; }
-      .hero-names { font-size: clamp(48px, 16vw, 80px); }
-      .section { padding: 80px 16px; }
+      .hero-names { font-size: clamp(76px, 22vw, 120px); }
+      .section { padding: 50px 16px; }
       .countdown-item { padding: 0 14px; }
-      .gallery-mosaic { grid-template-columns: 1fr; }
-      .gallery-mosaic .g-item:nth-child(1),
-      .gallery-mosaic .g-item:nth-child(4),
-      .gallery-mosaic .g-item:nth-child(7) { grid-column: span 1; }
     }
   </style>
 </head>
@@ -1924,15 +2342,23 @@
 
   <!-- ENVELOPE OVERLAY -->
   <div class="envelope-overlay" id="envelopeOverlay">
-    <div class="envelope" id="envelope" onclick="openEnvelope()">
-      <div class="envelope-body"></div>
-      <div class="envelope-flap"></div>
-      <div class="envelope-seal"><span>N&amp;D</span></div>
-      <div class="envelope-card">
-        <p>You Are Invited</p>
+    <div class="envelope-scene">
+      <div class="envelope-header">
+        <h1 class="envelope-couple">Nikki &amp; Don</h1>
+        <p class="envelope-subtitle">Are Getting Married</p>
       </div>
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+          <div class="envelope-body"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal"><span>N&amp;D</span></div>
+          <div class="envelope-card">
+            <p>You Are Invited</p>
+          </div>
+        </div>
+      </div>
+      <p class="envelope-hint">Tap The Seal To Open</p>
     </div>
-    <p class="envelope-hint">Tap to open</p>
   </div>
 
   <!-- NAVIGATION -->
@@ -1964,9 +2390,7 @@
         Don
       </h1>
       <div class="hero-meta fade-in delay-2">
-        <span class="hero-meta-item">June 20, 2026</span>
-        <span class="dot"></span>
-        <span class="hero-meta-item">Urdaneta, Pangasinan</span>
+        <span class="hero-meta-item">Saturday, June 20, 2026</span>
       </div>
     </div>
     <div class="hero-scroll">
@@ -2018,6 +2442,15 @@
         <p class="story-line">Together for 14 years.</p>
         <p class="story-line">Now officially tying the knot.</p>
       </div>
+
+      <div class="story-pair fade-in">
+        <div class="story-pair-img" onclick="openLightbox(this)">
+          <img src="images/ourstory/675706438_832921205958481_4651645781165728685_n.png" alt="Nikki and Don">
+        </div>
+        <div class="story-pair-img" onclick="openLightbox(this)">
+          <img src="images/ourstory/680238731_3108187152698199_2076545609358408102_n.png" alt="Nikki and Don">
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2041,7 +2474,8 @@
           <div class="detail-icon">&#128205;</div>
           <p class="detail-label">Venue</p>
           <h3 class="detail-value">Balikbayan Hall</h3>
-          <p class="detail-sub">3rd Floor, Urdaneta City Cultural and Sports Complex</p>
+          <p class="detail-sub address"><strong>3rd Floor, Urdaneta City Cultural and Sports Complex</strong></p>
+          <p class="detail-sub">Ceremony and Reception</p>
         </div>
         <div class="detail-card fade-in delay-1">
           <div class="detail-icon">&#128197;</div>
@@ -2052,13 +2486,13 @@
         <div class="detail-card fade-in delay-2">
           <div class="detail-icon">&#9962;</div>
           <p class="detail-label">Ceremony</p>
-          <h3 class="detail-value">2:30 PM</h3>
-          <p class="detail-sub">Exchange of sacred vows</p>
+          <h3 class="detail-value">Wedding Ceremony</h3>
+          <h3 class="detail-value">STRICTLY 3:00 PM</h3>
         </div>
         <div class="detail-card fade-in delay-3">
           <div class="detail-icon">&#127863;</div>
           <p class="detail-label">Reception</p>
-          <h3 class="detail-value">4:00 PM</h3>
+          <h3 class="detail-value">4:30 PM</h3>
           <p class="detail-sub">Dinner, toasts & celebration</p>
         </div>
       </div>
@@ -2077,6 +2511,18 @@
           &#128205; Open in Google Maps
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- GENTLE NOTE -->
+  <section class="gentle-note-section">
+    <div class="gentle-note-card fade-in">
+      <p class="gentle-note-label">Gentle Note</p>
+      <h3 class="gentle-note-title">Invited Guests Only</h3>
+      <div class="gentle-note-divider"></div>
+      <p class="gentle-note-text">Respectfully, this invitation is intended for you only and should not be shared. The sending of invitations to others will be managed by the groom and bride.</p>
+      <p class="gentle-note-text">Attendance is expected without plus-ones unless otherwise confirmed by the groom and bride.</p>
+      <p class="gentle-note-emphasis">Strictly no plus ones</p>
     </div>
   </section>
 
@@ -2111,24 +2557,24 @@
           <p class="entourage-group-title">Principal Sponsors</p>
           <p class="entourage-col-sub">Ninongs &amp; Ninangs</p>
           <div class="entourage-sponsors-grid">
-            <p class="entourage-name">Rev. James Canutab <span class="amp">&amp;</span> Ptra. Elsalyn Canutab</p>
-            <p class="entourage-name">Engr. Wenceslao Tamayo <span class="amp">&amp;</span> Dra. Lilian P. Tamayo</p>
-            <p class="entourage-name">Mr. Cesar Galima <span class="amp">&amp;</span> Ms. Rebecca Aquino</p>
-            <p class="entourage-name">Mr. Marceliano Pacis Jr. <span class="amp">&amp;</span> Ms. Remedies T. Suratos</p>
-            <p class="entourage-name">Mr. Kelly Wade <span class="amp">&amp;</span> Dra. Emma Wade</p>
-            <p class="entourage-name">Dr. Rommel Galzote <span class="amp">&amp;</span> Mrs. Fe Galzote</p>
-            <p class="entourage-name">Mr. Alfredo Racoma Jr. <span class="amp">&amp;</span> Mrs. Margielyn Kobes</p>
-            <p class="entourage-name">Mr. Jake Oliveros <span class="amp">&amp;</span> Mrs. Roselyn Fontanilla</p>
-            <p class="entourage-name">Mr. Dindo Antonio <span class="amp">&amp;</span> Mrs. Emerlyn Basa</p>
-            <p class="entourage-name">Mr. Vicente Battad <span class="amp">&amp;</span> Mrs. Vilma Battad</p>
-            <p class="entourage-name">Bp. Rolando Palo <span class="amp">&amp;</span> Ptra. Tess Palo</p>
-            <p class="entourage-name">Rev. Lynnjoe Solmerin <span class="amp">&amp;</span> Mrs. Rebecca Solmerin</p>
-            <p class="entourage-name">Bp. Phillip Pataguan <span class="amp">&amp;</span> Mrs. Elenita Basa</p>
-            <p class="entourage-name">Dr. Raymond Tuvera <span class="amp">&amp;</span> Mrs. Dory Isla</p>
-            <p class="entourage-name">Ptr. Emil Esteban <span class="amp">&amp;</span> Ptra. Remy Esteban</p>
-            <p class="entourage-name">Mr. Ronald Catoto <span class="amp">&amp;</span> Mrs. La Vern Catoto</p>
-            <p class="entourage-name">Mr. Jerry Barsales <span class="amp">&amp;</span> Mrs. Cynthia Barsales</p>
-            <p class="entourage-name">Ptr. David Tolbert <span class="amp">&amp;</span> Mrs. Judy Tolbert</p>
+            <p class="entourage-name"><span class="ninong">Rev. James Canutab</span><span class="amp">&amp;</span><span class="ninang">Ptra. Elsalyn Canutab</span></p>
+            <p class="entourage-name"><span class="ninong">Engr. Wenceslao Tamayo</span><span class="amp">&amp;</span><span class="ninang">Dra. Lilian P. Tamayo</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Cesar Galima</span><span class="amp">&amp;</span><span class="ninang">Ms. Rebecca Aquino</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Marceliano Pacis Jr.</span><span class="amp">&amp;</span><span class="ninang">Ms. Remedies T. Suratos</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Kelly Wade</span><span class="amp">&amp;</span><span class="ninang">Dra. Emma Wade</span></p>
+            <p class="entourage-name"><span class="ninong">Dr. Rommel Galzote</span><span class="amp">&amp;</span><span class="ninang">Mrs. Fe Galzote</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Alfredo Racoma Jr.</span><span class="amp">&amp;</span><span class="ninang">Mrs. Margielyn Kobes</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Jake Oliveros</span><span class="amp">&amp;</span><span class="ninang">Mrs. Roselyn Fontanilla</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Dindo Antonio</span><span class="amp">&amp;</span><span class="ninang">Mrs. Emerlyn Basa</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Vicente Battad</span><span class="amp">&amp;</span><span class="ninang">Mrs. Vilma Battad</span></p>
+            <p class="entourage-name"><span class="ninong">Bp. Rolando Palo</span><span class="amp">&amp;</span><span class="ninang">Ptra. Tess Palo</span></p>
+            <p class="entourage-name"><span class="ninong">Rev. Lynnjoe Solmerin</span><span class="amp">&amp;</span><span class="ninang">Mrs. Rebecca Solmerin</span></p>
+            <p class="entourage-name"><span class="ninong">Bp. Phillip Pataguan</span><span class="amp">&amp;</span><span class="ninang">Mrs. Elenita Basa</span></p>
+            <p class="entourage-name"><span class="ninong">Dr. Raymond Tuvera</span><span class="amp">&amp;</span><span class="ninang">Mrs. Dory Isla</span></p>
+            <p class="entourage-name"><span class="ninong">Ptr. Emil Esteban</span><span class="amp">&amp;</span><span class="ninang">Ptra. Remy Esteban</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Ronald Catoto</span><span class="amp">&amp;</span><span class="ninang">Mrs. La Vern Catoto</span></p>
+            <p class="entourage-name"><span class="ninong">Mr. Jerry Barsales</span><span class="amp">&amp;</span><span class="ninang">Mrs. Cynthia Barsales</span></p>
+            <p class="entourage-name"><span class="ninong">Ptr. David Tolbert</span><span class="amp">&amp;</span><span class="ninang">Mrs. Judy Tolbert</span></p>
           </div>
         </div>
       </div>
@@ -2151,12 +2597,12 @@
       <div class="entourage-full fade-in">
         <div class="entourage-group">
           <p class="entourage-group-title">Bridesmaids &amp; Groomsmen</p>
-          <div class="entourage-group-names">
-            <p class="entourage-name">Alejon Dela Cruz &amp; Ma. Rhea Aquino</p>
-            <p class="entourage-name">Jao Asuncion &amp; Faith Licup</p>
-            <p class="entourage-name">Emmanuel Bautista &amp; Grace Ann Alfeche</p>
-            <p class="entourage-name">Clark Aquino &amp; Prayed Joy Cadiz</p>
-            <p class="entourage-name">Ryhenn Castro &amp; Paula Mae Rubang</p>
+          <div class="entourage-group-names paired">
+            <p class="entourage-name"><span class="ninong">Alejon Dela Cruz</span><span class="amp">&amp;</span><span class="ninang">Ma. Rhea Aquino</span></p>
+            <p class="entourage-name"><span class="ninong">Jao Asuncion</span><span class="amp">&amp;</span><span class="ninang">Faith Licup</span></p>
+            <p class="entourage-name"><span class="ninong">Emmanuel Bautista</span><span class="amp">&amp;</span><span class="ninang">Grace Ann Alfeche</span></p>
+            <p class="entourage-name"><span class="ninong">Clark Aquino</span><span class="amp">&amp;</span><span class="ninang">Prayed Joy Cadiz</span></p>
+            <p class="entourage-name"><span class="ninong">Ryhenn Castro</span><span class="amp">&amp;</span><span class="ninang">Paula Mae Rubang</span></p>
           </div>
         </div>
       </div>
@@ -2166,11 +2612,19 @@
       <div class="entourage-full fade-in">
         <div class="entourage-group">
           <p class="entourage-group-title">Secondary Sponsors</p>
-          <p class="entourage-col-sub">Candle, Veil &amp; Cord</p>
-          <div class="entourage-group-names">
-            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">CANDLE</strong> &mdash; Jonathan Luke Mallari &amp; Mercy Anne Acosta</p>
-            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">VEIL</strong> &mdash; Lance Daniel Sico &amp; Jirah Denille Reyes</p>
-            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">CORD</strong> &mdash; Marc Ian Japhet Fernandez &amp; Wella Kathleen Brunio</p>
+          <div class="secondary-sponsors">
+            <div class="sponsor-block">
+              <p class="sponsor-role">Candle Sponsor</p>
+              <p class="entourage-name"><span class="ninong">Jonathan Luke Mallari</span><span class="amp">&amp;</span><span class="ninang">Mercy Anne Acosta</span></p>
+            </div>
+            <div class="sponsor-block">
+              <p class="sponsor-role">Veil Sponsor</p>
+              <p class="entourage-name"><span class="ninong">Lance Daniel Sico</span><span class="amp">&amp;</span><span class="ninang">Jirah Denille Reyes</span></p>
+            </div>
+            <div class="sponsor-block">
+              <p class="sponsor-role">Cord Sponsor</p>
+              <p class="entourage-name"><span class="ninong">Marc Ian Japhet Fernandez</span><span class="amp">&amp;</span><span class="ninang">Wella Kathleen Brunio</span></p>
+            </div>
           </div>
         </div>
       </div>
@@ -2180,25 +2634,22 @@
       <div class="entourage-full fade-in">
         <div class="entourage-group">
           <p class="entourage-group-title">Bearers</p>
-          <p class="entourage-col-sub">Coin, Ring &amp; Bible</p>
-          <div class="entourage-group-names">
-            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">COIN BEARERS</strong> &mdash; John Paul Pasana &amp; Romelene Sanchez</p>
-            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">RING BEARER</strong> &mdash; Christian Mikee Fernandez</p>
-            <p class="entourage-name"><strong style="color:var(--gold-dark);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;">BIBLE BEARER</strong> &mdash; LG Canutab</p>
+          <div class="secondary-sponsors">
+            <div class="sponsor-block">
+              <p class="sponsor-role">Coin Bearers</p>
+              <p class="entourage-name"><span class="ninong">John Paul Pasana</span><span class="amp">&amp;</span><span class="ninang">Romelene Sanchez</span></p>
+            </div>
+            <div class="sponsor-block">
+              <p class="sponsor-role">Ring Bearer</p>
+              <p class="entourage-name single">Christian Mikee Fernandez</p>
+            </div>
+            <div class="sponsor-block">
+              <p class="sponsor-role">Bible Bearer</p>
+              <p class="entourage-name single">LG Canutab</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- GENTLE NOTE -->
-  <section class="gentle-note-section">
-    <div class="gentle-note-card fade-in">
-      <p class="gentle-note-label">Gentle Note</p>
-      <h3 class="gentle-note-title">Invited Guests Only</h3>
-      <div class="gentle-note-divider"></div>
-      <p class="gentle-note-text">With love and respect, we kindly ask that this invitation be honored for invited guests only.</p>
-      <p class="gentle-note-emphasis">No plus ones, please.</p>
     </div>
   </section>
 
@@ -2209,6 +2660,17 @@
         <span class="section-tag fade-in">Attire</span>
         <h2 class="section-title fade-in">Dress Code</h2>
         <div class="section-line fade-in"></div>
+      </div>
+
+      <div class="dresscode-intro">
+        <div class="dresscode-intro-block fade-in">
+          <h3 class="dresscode-intro-title">For Principal and Secondary Sponsors</h3>
+          <p class="dresscode-intro-text">A separate message regarding the dress code will be sent by the bride.</p>
+        </div>
+        <div class="dresscode-intro-block fade-in delay-1">
+          <h3 class="dresscode-intro-title">For Invited Family and Guests</h3>
+          <p class="dresscode-intro-text">Kindly refer to the color palette below when choosing your attire.</p>
+        </div>
       </div>
 
       <div class="dresscode-grid">
@@ -2241,7 +2703,56 @@
         </div>
       </div>
 
-      <p class="dresscode-note fade-in">Kindly avoid wearing all-white or all-black outfits. Thank you for honoring our color theme!</p>
+      <p class="dresscode-note fade-in">Thank you for honoring our wedding's color theme!</p>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="section">
+      <div class="rsvp-container">
+        <div class="rsvp-left">
+          <h2>RSVP</h2>
+          <p>We would be honored by your presence as we begin this new chapter of our lives together.</p>
+          <p class="rsvp-deadline">Kindly respond by May 20, 2026</p>
+        </div>
+        <div class="rsvp-right">
+          <form id="rsvpForm" onsubmit="submitRsvp(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="Your email" required>
+            </div>
+            <div class="form-group">
+              <label>Will You Attend?</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" name="attendance" id="accept" value="accept" required>
+                  <label for="accept">Joyfully Accept</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="attendance" id="decline" value="decline">
+                  <label for="decline">Respectfully Decline</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Message (Optional)</label>
+              <textarea name="message" placeholder="Write your wishes..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Response</button>
+          </form>
+
+          <div class="rsvp-success" id="rsvpSuccess">
+            <div class="checkmark">&#10003;</div>
+            <h3>Thank You</h3>
+            <p>Your response has been recorded. We look forward to celebrating with you.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2254,34 +2765,42 @@
         <div class="section-line fade-in"></div>
       </div>
 
-      <div class="gallery-mosaic">
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf73.jpg" alt="Gallery 1">
+      <div class="gallery-carousel fade-in" id="galleryCarousel">
+        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous" onclick="galleryPrev()">&#8249;</button>
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf73.jpg" alt="Gallery 1">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf79.jpg" alt="Gallery 2">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf96.jpg" alt="Gallery 3">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf99.jpg" alt="Gallery 4">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf114.jpg" alt="Gallery 5">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf123.jpg" alt="Gallery 6">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf135.jpg" alt="Gallery 7">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf152.jpg" alt="Gallery 8">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf170.jpg" alt="Gallery 9">
+          </div>
+          <div class="carousel-slide" onclick="openLightbox(this)">
+            <img src="images/Copy of jtf203.jpg" alt="Gallery 10">
+          </div>
         </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf79.jpg" alt="Gallery 2">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf92.jpg" alt="Gallery 3">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf97.jpg" alt="Gallery 4">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf123.jpg" alt="Gallery 5">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf153.jpg" alt="Gallery 6">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf173.jpg" alt="Gallery 7">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/Copy of jtf203.jpg" alt="Gallery 8">
-        </div>
-        <div class="g-item fade-in" onclick="openLightbox(this)">
-          <img src="images/cover.jpg" alt="Gallery 9">
-        </div>
+        <button class="carousel-btn carousel-next" type="button" aria-label="Next" onclick="galleryNext()">&#8250;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
       </div>
     </div>
   </section>
@@ -2307,7 +2826,7 @@
             <span class="toggle">+</span>
           </button>
           <div class="faq-answer">
-            <p>We recommend arriving by 1:30 PM to allow time for registration and seating. The ceremony will begin promptly at 2:00 PM.</p>
+            <p>All guests must arrive by 2:00 PM for registration and seating. The ceremony will begin strictly at 3:00 PM.</p>
           </div>
         </div>
         <div class="faq-item fade-in">
@@ -2316,7 +2835,8 @@
             <span class="toggle">+</span>
           </button>
           <div class="faq-answer">
-            <p>We kindly request semi-formal or formal attire in earth tones, sage, or muted colors. Please avoid wearing all-white or all-black outfits.</p>
+            <p>Yes. For principal and secondary sponsors, the dress code will be sent directly by the bride.</p>
+            <p>For invited families and guests, kindly refer to the dress code provided in this invitation.</p>
           </div>
         </div>
         <div class="faq-item fade-in">
@@ -2325,7 +2845,7 @@
             <span class="toggle">+</span>
           </button>
           <div class="faq-answer">
-            <p>Due to limited seating, we can only accommodate those named on the invitation. We appreciate your understanding.</p>
+            <p>As seating is limited, we regret that we can only accommodate guests who have been personally invited. Thank you very much for your understanding.</p>
           </div>
         </div>
         <div class="faq-item fade-in">
@@ -2386,59 +2906,10 @@
     </div>
   </section>
 
-  <!-- RSVP -->
-  <section class="rsvp-section" id="rsvp">
-    <div class="section">
-      <div class="rsvp-container">
-        <div class="rsvp-left">
-          <h2>RSVP</h2>
-          <p>We would be honored by your presence as we begin this new chapter of our lives together.</p>
-          <p class="rsvp-deadline">Kindly respond by May 20, 2026</p>
-        </div>
-        <div class="rsvp-right">
-          <form id="rsvpForm" onsubmit="submitRsvp(event)">
-            <div class="form-group">
-              <label>Full Name</label>
-              <input type="text" name="name" placeholder="Your full name" required>
-            </div>
-            <div class="form-group">
-              <label>Email Address</label>
-              <input type="email" name="email" placeholder="Your email" required>
-            </div>
-            <div class="form-group">
-              <label>Will You Attend?</label>
-              <div class="radio-group">
-                <div class="radio-option">
-                  <input type="radio" name="attendance" id="accept" value="accept" required>
-                  <label for="accept">Joyfully Accept</label>
-                </div>
-                <div class="radio-option">
-                  <input type="radio" name="attendance" id="decline" value="decline">
-                  <label for="decline">Respectfully Decline</label>
-                </div>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Message (Optional)</label>
-              <textarea name="message" placeholder="Write your wishes..."></textarea>
-            </div>
-            <button type="submit" class="btn-submit">Send Response</button>
-          </form>
-
-          <div class="rsvp-success" id="rsvpSuccess">
-            <div class="checkmark">&#10003;</div>
-            <h3>Thank You</h3>
-            <p>Your response has been recorded. We look forward to celebrating with you.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer class="footer">
     <p class="footer-names">Nikki & Don</p>
-    <p class="footer-date">June 20, 2026</p>
+    <p class="footer-date">Saturday, June 20, 2026</p>
     <p class="footer-made">Made with love</p>
   </footer>
 
@@ -2449,6 +2920,8 @@
     </div>
     <div class="music-btn" id="musicPlayer" onclick="toggleMusic()">
       <span class="music-icon">&#9835;</span>
+      <span class="music-hint">Click here to play music</span>
+      <span class="music-subtitle">Now Playing</span>
     </div>
   </div>
   <div id="ytPlayerWrap" style="position:fixed;bottom:0;right:0;width:200px;height:200px;opacity:0.001;pointer-events:none;z-index:-1;">
@@ -2630,6 +3103,66 @@
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('active');
     }
+
+    // ===== GALLERY CAROUSEL =====
+    let galleryIndex = 0;
+    let galleryAutoplayId = null;
+    const GALLERY_AUTOPLAY_MS = 5000;
+
+    function galleryGo(i) {
+      const track = document.getElementById('carouselTrack');
+      if (!track) return;
+      const slides = track.children.length;
+      galleryIndex = (i + slides) % slides;
+      track.style.transform = `translateX(-${galleryIndex * 100}%)`;
+      const dots = document.querySelectorAll('#carouselDots .carousel-dot');
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === galleryIndex));
+    }
+
+    function galleryNext() { galleryGo(galleryIndex + 1); galleryRestartAutoplay(); }
+    function galleryPrev() { galleryGo(galleryIndex - 1); galleryRestartAutoplay(); }
+
+    function galleryStartAutoplay() {
+      galleryStopAutoplay();
+      galleryAutoplayId = setInterval(() => galleryGo(galleryIndex + 1), GALLERY_AUTOPLAY_MS);
+    }
+    function galleryStopAutoplay() {
+      if (galleryAutoplayId) { clearInterval(galleryAutoplayId); galleryAutoplayId = null; }
+    }
+    function galleryRestartAutoplay() {
+      if (galleryAutoplayId) { galleryStopAutoplay(); galleryStartAutoplay(); }
+    }
+
+    (function initGalleryCarousel() {
+      const track = document.getElementById('carouselTrack');
+      const dotsWrap = document.getElementById('carouselDots');
+      const carousel = document.getElementById('galleryCarousel');
+      if (!track || !dotsWrap || !carousel) return;
+      const count = track.children.length;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', () => { galleryGo(i); galleryRestartAutoplay(); });
+        dotsWrap.appendChild(dot);
+      }
+      carousel.addEventListener('mouseenter', galleryStopAutoplay);
+      carousel.addEventListener('mouseleave', galleryStartAutoplay);
+
+      // Swipe support
+      let startX = 0, dx = 0, dragging = false;
+      track.addEventListener('touchstart', e => { dragging = true; startX = e.touches[0].clientX; dx = 0; galleryStopAutoplay(); }, { passive: true });
+      track.addEventListener('touchmove', e => { if (dragging) dx = e.touches[0].clientX - startX; }, { passive: true });
+      track.addEventListener('touchend', () => {
+        if (!dragging) return;
+        dragging = false;
+        if (Math.abs(dx) > 40) { dx < 0 ? galleryNext() : galleryPrev(); }
+        galleryStartAutoplay();
+      });
+
+      galleryStartAutoplay();
+    })();
 
     // ===== RSVP =====
     function submitRsvp(e) {
